@@ -4,7 +4,7 @@ Interactive pages for my RCEL 506 class at Rice University. Scroll down to follo
 
 | Module | Topic | Pages |
 |---|---|---|
-| 0 | Welcome & On Boarding | [Meet Eric](https://edavgaun.github.io/rcel506-stories/meet-eric.html) |
+| 0 | Welcome & Onboarding | [Meet Eric](https://edavgaun.github.io/rcel506-stories/meet-eric.html) |
 | 1 | Data science and Python | Coming soon |
 | 2 | Types of data | Coming soon |
 | 3 | Exploring data | Coming soon |
