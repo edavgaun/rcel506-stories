@@ -86,6 +86,8 @@ a.item,.item{color:#fff;font-size:20px}.item{display:flex;align-items:center;jus
 .eric0{opacity:0;animation:say 2.1s 1.3s}@keyframes say{0%{opacity:0;transform:translateY(8px)}12%,88%{opacity:1;transform:none}100%{opacity:0}}
 .forgot{transform-box:fill-box;transform-origin:50% 100%;animation:forgot .3s 1.3s 6 alternate ease-in-out}@keyframes forgot{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
 .short{display:none}@media(max-width:480px){#back span{display:none}#back .short{display:inline}}
+/* the rule that nobody should miss */
+mark{background:var(--gold);color:var(--ink);font-weight:800;white-space:nowrap;padding:.02em .32em .06em;border-radius:.35em}
 /* the slides of a checkpoint */
 #deck{position:fixed;inset:0;z-index:1;background:var(--land);display:flex;flex-direction:column;padding:66px 20px 0}.deck .go{visibility:hidden}
 #slide{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2.2vh,22px);overflow:auto;text-align:center}
@@ -105,16 +107,25 @@ a.item,.item{color:#fff;font-size:20px}.item{display:flex;align-items:center;jus
 .old{opacity:0;animation:swap 1.6s 1.4s backwards}@keyframes swap{0%,45%{opacity:1}55%,100%{opacity:0}}.new{animation:swapin 1.6s 1.4s backwards}@keyframes swapin{0%,45%{opacity:0}55%,100%{opacity:1}}.pen{transform:translate(40px,-2px);animation:pen 1.6s 1.4s backwards}@keyframes pen{0%,20%{transform:translate(-56px,-2px)}80%,100%{transform:translate(40px,-2px)}}
 @media(max-width:619px){#deck{padding-inline:14px}.trio{grid-template-columns:1fr;gap:10px}.trio>div{display:grid;grid-template-columns:42% 1fr;gap:14px;align-items:center;text-align:left}.trio svg{margin:0;max-height:19vh}.scene{flex-basis:auto}.points{gap:10px 16px}.points p{font-size:16px!important}#deck nav .back{min-width:100px;padding-inline:14px;font-size:17px}#dots button{width:20px}#dots [aria-current]::before{width:18px}}
 @media(max-height:440px){#deck{padding-top:12px}#slide{justify-content:flex-start;padding-top:0;gap:6px}#slide h2{font-size:25px;min-height:48px;display:flex;align-items:center;align-self:flex-end;margin-left:386px}#slide p{font-size:16px}.scene{flex:0 0 120px;min-height:0}.trio svg{max-height:96px;margin-bottom:4px}.page{width:130px;border-radius:14px}.page b{font-size:52px}.page i,.page u{font-size:15px;padding:.2em}.days{gap:20px}.day{flex-basis:340px;display:grid;grid-template-columns:auto 1fr;column-gap:14px;text-align:left}.page{grid-row:1/3;text-align:center}.day h3{margin:0;font-size:21px;align-self:end}.mail{margin-top:10px!important}.light i{width:48px;margin:5px 8px}#deck nav{padding:4px 0 6px}#deck nav .back{min-height:42px}}
-@media(max-width:619px) and (max-height:600px){.page b{font-size:50px}.day h3{margin-top:10px}#slide{gap:6px}#slide>p{font-size:15.5px}.mail{gap:4px 12px}.light i{width:58px}#slide .light p{font-size:16px;line-height:1.2}}
+@media(max-width:619px) and (max-height:600px){.page b{font-size:50px}.day h3{margin-top:10px}#slide{gap:6px}#slide>p{font-size:15.5px}.mail{gap:4px 12px}.light i{width:58px}#slide .light p{font-size:15.5px;line-height:1.18}.light{row-gap:5px}}
 @media(max-width:340px){#deck nav{gap:4px}#deck nav .back{padding-inline:10px;min-width:92px}#dots{gap:0}}
 .ghost.item{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink)}.ghost.item:hover{background:var(--sky)}
 .grow{animation:grow .6s backwards cubic-bezier(.2,.9,.3,1.1);transform-box:fill-box;transform-origin:50% 100%}@keyframes grow{from{transform:scaleY(0)}}
 .run{animation:run 2.4s .3s backwards cubic-bezier(.3,.1,.3,1)}@keyframes run{from{transform:translateX(var(--far))}}
 .lens{animation:lens 3.2s .5s backwards ease-in-out}@keyframes lens{0%{transform:translate(-240px,-60px)}35%{transform:translate(-190px,-90px)}65%{transform:translate(150px,-90px)}100%{transform:none}}
+.rise{animation:up 1s infinite alternate ease-in-out}@keyframes up{to{transform:translateY(-6px)}}#info .link{gap:12px;flex-wrap:wrap}
+.n4,.n5{width:min(100%,1120px);gap:20px}.n4{grid-template-columns:repeat(4,1fr)}.n5{grid-template-columns:repeat(5,1fr)}.n4 svg,.n5 svg{max-height:22vh}
+.n5 strong{font-size:1.2em!important}
+@media(max-width:1039px){.n5 p,.n4 p{font-size:16px!important}.n5 strong{font-size:1.12em!important}}
+@media(max-width:619px){.n4,.n5{grid-template-columns:1fr;gap:8px}.n4>div,.n5>div{grid-template-columns:72px 1fr!important;gap:14px}.n4 svg,.n5 svg{max-height:68px}.trio p{line-height:1.18!important}}
+@media(max-width:619px) and (max-height:600px){.n4,.n5{gap:5px}.n4 p,.n5 p,.trio p{font-size:15px!important}.n5 svg,.n4 svg{max-height:46px}.n5 p{font-size:14.5px!important;line-height:1.12!important}#slide:has(.n5){gap:5px}.trio:not(.n4,.n5) svg{max-height:15vh}}
+@media(max-height:440px){.ready svg{max-height:50px}.trio:not(.n4,.n5,.ready) svg{max-height:88px}.n4 svg,.n5 svg{max-height:64px}.n4,.n5{gap:12px}}
+@media(max-width:340px){#dots button{width:14px}#dots button::before{width:9px;height:9px}#dots [aria-current]::before{width:14px}}
 /* the scene where OWLET jumps in */
 #cap{position:fixed;left:0;right:0;margin:0;padding:0 20px;text-align:center;font-size:clamp(21px,2.4vw,32px);line-height:1.2;font-weight:500;text-wrap:balance;pointer-events:none;visibility:hidden;opacity:0}#cap strong{font-weight:800;display:block}
 .scene #cap{visibility:visible;opacity:1;transition:opacity .4s .5s}.scene .held #haze{opacity:0}.scene #open,.scene .back,.scene h1{visibility:hidden}
-@media(max-width:1279px){#kit{right:8px;top:8px;gap:6px}#kit button{flex-direction:column;justify-content:center;gap:1px;width:58px;height:56px;padding:0;font-size:12.5px;border-width:2px;border-radius:16px}#kit svg{width:32px;height:32px}h1{padding-inline:200px}}
+@media(min-width:1040px) and (max-width:1420px){h1{padding-left:150px;padding-right:425px}}
+@media(max-width:1039px){#kit{right:8px;top:8px;gap:6px}#kit button{flex-direction:column;justify-content:center;gap:1px;width:58px;height:56px;padding:0;font-size:12.5px;border-width:2px;border-radius:16px}#kit svg{width:32px;height:32px}h1{padding-inline:200px}}
 @media(max-width:619px){h1{padding:8px 8px 0 14px;text-align:left;display:block}h1::before{content:"";float:right;width:162px;height:58px}h1 small{display:block;margin-top:4px}#kit{gap:4px;right:6px}#kit button{width:52px;font-size:11.5px}}
 .beside #kit{right:auto;left:200px}
 /* a story opens on top of the map */
@@ -417,33 +428,31 @@ const ITEMS={
 
 /* THE FOUR CHECKPOINTS. Change the dates here every semester. */
 const CHECKPOINTS=[
-  {after:2, rules:true, fell:['OWLET fell from the car!','At the checkpoint, you explain your code without GenAI, and that includes him. Practice with him before. After the speed bump, he joins you again.'],
+  {after:2, rules:true, fell:['OWLET fell from the car!','At the checkpoint, you explain your code <mark>without GenAI</mark>, and that includes him. Practice with him before. After the speed bump, he joins you again.'],
    scenes:[['Show your problem and your data',()=>artData,['Your problem','What is it? Who has it?'],['Your data','Where does it come from? What does each variable mean?']]],
    name:'Your problem and your data', inPerson:'Thursday, January 28', online:'Friday, January 29', recover:'at Checkpoint 2'},
-  {after:4, fell:['OWLET fell again!','He was looking at a chart, not at the road. This time, you explain the charts without him.'],
+  {after:4, fell:['OWLET fell again!','He was looking at a chart, not at the road. This time, you explain the charts <mark>without GenAI</mark>, and that includes him.'],
    scenes:[['What is your data telling you?',()=>artCharts,['Your charts','Which ones helped you understand your data?'],['What you learned','What did you find in them?']],
      ['What did you change?',()=>artClean,['Your cleaning','What did you clean or change so far?'],['Your reasons','Why did you do it?']]],
    name:'What your data is telling you', inPerson:'Thursday, February 18', online:'Friday, February 19', recover:'at your midterm presentation'},
-  {after:9, fell:['There he goes again!','OWLET is fine, he’s getting used to it. Your first model is yours to explain.'],
+  {after:9, fell:['There he goes again!','OWLET is fine, he’s getting used to it. Your first model is yours to explain, <mark>without GenAI</mark>.'],
    scenes:[['Show how you used your feedback',()=>artFeedback,['From your midterm','What feedback did you get?'],['In your project','What’s different now?']],
      ['Run your first model',()=>artRace,['Your model','Why is it the right type for your problem?'],['Your baseline','How do the two compare?']]],
    name:'Your first model', inPerson:'Thursday, April 1', online:'Friday, April 2', recover:'at Checkpoint 4'},
-  {after:12, fell:['OWLET’s last speed bump!','He knows how to land by now. And you know how to explain your project without him.'],
+  {after:12, fell:['OWLET’s last speed bump!','He knows how to land by now. And you know how to explain your project <mark>without GenAI</mark>.'],
    scenes:[['Can we trust your results?',()=>artTrust,['Your results','What do they mean?'],['Your proof','How do you know you can trust them?']],
      ['Who would use it?',()=>artUser,['Your user','Who would use your solution?'],['Your project','Is it complete enough to present?']]],
    name:'Ready for the final', inPerson:'Thursday, April 22', online:'Friday, April 23'},
 ];
 /* THE MIDTERM, between Modules 6 and 7. */
-const MIDTERM={after:6, name:'Your problem, data and EDA (Exploratory Data Analysis)', link:1250751,
-  text:`<div><h3>What to show</h3><p>Present your problem, your data and your EDA to the whole class. You don’t need a model yet.</p><p>Have your notebook open and running before you start.</p></div>
-  <div><h3>When</h3><p>The week of February 22.</p><p>You have 12 minutes in total: 8 to present (±1 minute), and then the questions.</p></div>
-  <div><h3>How it counts</h3><p>The midterm is worth 20% of your course grade.</p><p>You’ll get at least three questions: one from a student of another team, one from the CTO and one from the TA.</p><p>The full rules are in the syllabus.</p></div>`};
+const MIDTERM={after:6, name:'Your problem, data and EDA (Exploratory Data Analysis)', link:1250751, slides:()=>MIDSLIDES};
 /* the note about OWLET, in each place where he can't be used */
 const NOTES={
-  midterm:['OWLET can’t present for you!','Practice with him before: he can ask you the difficult questions. But when you present, answer and change your code live, it’s only you and your team.'],
-  final:['OWLET gets off the car and wishes you good luck!','He can help you practice before, but this moment is yours: you tell the story, you answer the questions and you change your code live.</p><p class="words"><svg viewBox="-64 -78 128 140" aria-hidden="true"></svg><span>OWLET is so easily distracted! But you’re ready.<strong>You got this!</strong></span>']};
-const note=(w,n=NOTES[w])=>`<p class="fell"><strong>${n[0]}</strong> ${n[1]}</p>`;
-const expected=c=>c.text?note('midterm')+c.text+`<p class="link"><a class="item" target="_top" href="${CANVAS+c.link}">Open the assignment</a></p>`:`${note(0,c.fell)}<p class="link"><button type="button" class="item" id="slides">See what to do</button></p>`;
+  midterm:['OWLET can’t present for you!','Practice with him before: he can ask you the difficult questions. But when you present, answer and change your code live, it’s only you and your team, <mark>without GenAI</mark>.'],
+  final:['OWLET gets off the car and wishes you good luck!','He can help you practice before, but this moment is yours: you tell the story, you answer the questions and you change your code live, <mark>without GenAI</mark>.</p><p class="words"><svg viewBox="-64 -78 128 140" aria-hidden="true"></svg><span>OWLET is so easily distracted! But you’re ready.<strong>You got this!</strong></span>']};
+const note=(w,n)=>{n=n||NOTES[w];return `<p class="fell"><strong>${n[0]}</strong> ${n[1]}</p>`};
+const assignment=c=>`<a class="item" target="_top" href="${CANVAS+c.link}">Open the assignment</a>`;
+const expected=c=>note(c.link?'midterm':0,c.fell)+`<p class="link"><button type="button" class="item" id="slides">See what to do</button>${c.link?assignment(c).replace('"item"','"item ghost"'):''}</p>`;
 
 const $=(q,r=document)=>r.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
@@ -579,9 +588,9 @@ const park=()=>{const p=road.getPointAtLength(car),up=humps.reduce((m,l)=>Math.m
   $('#car').setAttribute('transform',`translate(${q.x} ${q.y-15*k}) scale(${dir*.62*k} ${.62*k})`)};
 /* OWLET waits beside the road after Module 0, jumps into the car, and the car continues to Module 1.
    He always waits there when the car is at Module 0. This browser only remembers his button in the corner. */
-let joined=false,riding=false,flying=false,scene=null,off=false,flight=0;try{joined=localStorage.getItem('rcel506-owlet')==='1'}catch{}
-const join=()=>{joined=riding=true;try{localStorage.setItem('rcel506-owlet','1')}catch{}};
-const company=()=>{$('#mate').style.display=riding?'':'none';$('#seat').style.display=off||flying?'none':'';if(!off){$('#fallen').innerHTML='';$('#left').classList.remove('forgot');$('#left').style.display=''}$('#wait').style.display=riding||flying?'none':'';$('#owlet').hidden=!joined};
+let joined=false,riding=false,flying=false,scene=null,off=false,flight=0;
+const join=()=>{joined=riding=true};
+const company=()=>{$('#mate').style.display=riding?'':'none';$('#seat').style.display=off||flying?'none':'';if(!off){$('#fallen').innerHTML='';$('#left').classList.remove('forgot');$('#left').style.display=''}$('#wait').style.display=riding||flying?'none':'';/* his button exists only after he is picked up */if(!riding&&!flying)joined=false;$('#owlet').hidden=!joined};
 function lay(){
   W=map.clientWidth;H=map.clientHeight;world.style.setProperty('--fs',clamp(W*.0135,14,18)+'px');
   const phone=W<620,mid=!phone&&W<900,rows=phone?[2,2,2,2,1,2,1,2]:mid?[2,2,2,3,3,2]:[4,5,5],head=phone?104:clamp(H*.125,68,92);
@@ -668,7 +677,7 @@ const artUser=G('translate(-262 66) scale(1.9)',pump)+pop(2,tick(-210,-52,1.5))+
 const laptop=s=>R(-78,-62,156,104,INK,10)+R(-69,-53,138,86,PAPER,4)+s+P('M-96 42H96L88 56Q86 60 80 60H-80Q-86 60-88 56Z','#8c98a8');
 const DO=[['Show it','Open your notebook and run it.',laptop(bars(-58,-42,[[52,CORAL],[78,'#8fa6c2'],[40,'#8fa6c2'],[66,'#8fa6c2'],[30,BUTTER]])+`<g class="beat">${C(38,8,19,GREEN)+P('M32-3L47 8L32 19Z',PAPER)}</g>`)],
   ['Explain it','Say it in your own words.',`<clipPath id="bust3"><rect x="-110" y="-80" width="220" height="140"/></clipPath><g clip-path="url(#bust3)">${person('s3',-48,-16,.56,{...ERIC,look:8,mood:'open',ph:'neck'})}</g>`+pop(1.1,P('M8-66H86Q96-66 96-56V-8Q96 2 86 2H34L14 18L18 2H8Q-2 2-2-8V-56Q-2-66 8-66Z',CORAL)+bars(12,-52,[[46,PAPER],[66,'#9fddf9'],[34,PAPER]]))],
-  ['Change it live','Something new, without GenAI.',laptop(bars(-58,-42,[[52,CORAL],[78,'#8fa6c2']])+`<g class="old">${R(-58,-12,58,7,'#8fa6c2',3.5)}</g><g class="new">${R(-62,-17,124,17,'#fbe9c9',4)+R(-58,-12,92,7,BUTTER,3.5)}</g>`+bars(-58,3,[[66,'#8fa6c2'],[40,'#8fa6c2']])+`<g class="pen">${P('M0 0L6-16L42-52L52-42L16-6Z',BUTTER)+P('M0 0L6-16L16-6Z','#f3d9b5')+P('M36-46L42-52L52-42L46-36Z',RED)}</g>`)]];
+  ['Change it live','Something new, <mark>without GenAI</mark>.',laptop(bars(-58,-42,[[52,CORAL],[78,'#8fa6c2']])+`<g class="old">${R(-58,-12,58,7,'#8fa6c2',3.5)}</g><g class="new">${R(-62,-17,124,17,'#fbe9c9',4)+R(-58,-12,92,7,BUTTER,3.5)}</g>`+bars(-58,3,[[66,'#8fa6c2'],[40,'#8fa6c2']])+`<g class="pen">${P('M0 0L6-16L42-52L52-42L16-6Z',BUTTER)+P('M0 0L6-16L16-6Z','#f3d9b5')+P('M36-46L42-52L52-42L46-36Z',RED)}</g>`)]];
 const day=(s,where,how,n)=>{const [w,d]=s.split(', '),[m,x]=d.split(' ');return `<div class="day" style="animation-delay:${.25+n*.35}s"><div class="page"><i>${m}</i><b>${x}</b><u>${w}</u></div><h3>${where}</h3><p>${how}</p></div>`};
 /* the email to schedule the time, already started for the student */
 const EMAIL=['ea37','rice.edu'].join('@');
@@ -676,9 +685,43 @@ const mail=c=>{const n=CHECKPOINTS.indexOf(c)+1,q=encodeURIComponent;return `<p 
 const SHOW=([h,art,...p])=>`<h2>${h}</h2>${picture(art())}<div class="points">${p.map(([a,b])=>`<p><strong>${a}</strong>${b}</p>`).join('')}</div>`;
 const THREE=()=>`<h2>You’ll do three things</h2><div class="trio">${DO.map(([a,b,s],n)=>`<div style="animation-delay:${.2+n*.4}s"><svg viewBox="-104 -72 208 136" aria-hidden="true">${s}</svg><p><strong>${a}</strong>${b}</p></div>`).join('')}</div>`;
 const DATE=c=>`<h2>Save the date</h2>${c.recover?'':'<p>Last checkpoint: no recovery this time</p>'}<div class="days">${day(c.inPerson,'In person','At the ION, outside class time',0)}${day(c.online,'Online',c.rules?'Book your slot. If you don’t, it counts as missed.':'Book your slot',1)}</div>${mail(c)}`;
-const COUNTS=c=>`<h2>${c.rules?'How it counts':c.recover?'Same rules as before':'One rule is different'}</h2>${c.rules?'':'<p>Show it, explain it, and change it live without GenAI.</p>'}<div class="light">${[[GREEN,'Approved: 2.5%','You get full credit.'],c.recover?[BUTTER,'Sent back: 0 that day',`You can recover up to half ${c.recover}: ask for it, and make a new live change without GenAI.`]:['#2d2d5c','No second chance','This is the last checkpoint. If it isn’t approved, you get 0 and you can’t recover it.'],[RED,'Missed: 0','No recovery. Two missed checkpoints are an F for the course.']].map(([f,a,s],n)=>`<i style="--on:${f};animation-delay:${.4+n*.7}s"></i><p style="animation-delay:${.4+n*.7}s"><strong>${a}</strong>${s}</p>`).join('')}</div>`;
+const COUNTS=c=>`<h2>${c.rules?'How it counts':c.recover?'Same rules as before':'One rule is different'}</h2>${c.rules?'':'<p>Show it, explain it, and change it live <mark>without GenAI</mark>.</p>'}<div class="light">${[[GREEN,'Approved: 2.5%','You get full credit.'],c.recover?[BUTTER,'Sent back: 0 that day',`You can recover up to half ${c.recover}: ask for it, and make a new live change <mark>without GenAI</mark>.`]:['#2d2d5c','No second chance','This is the last checkpoint. If it isn’t approved, you get 0 and you can’t recover it.'],[RED,'Missed: 0','No recovery. Two missed checkpoints are an F for the course.']].map(([f,a,s],n)=>`<i style="--on:${f};animation-delay:${.4+n*.7}s"></i><p style="animation-delay:${.4+n*.7}s"><strong>${a}</strong>${s}</p>`).join('')}</div>`;
 /* Checkpoint 1 explains the rules; the others only have a button to see them again */
-const slidesOf=c=>[...c.scenes.map(s=>()=>SHOW(s)),...(c.rules?[THREE,DATE,COUNTS]:[DATE])];
+const cards=(l,k='')=>`<div class="trio ${k}">${l.map(([a,b,s,v='-104 -72 208 136'],n)=>`<div style="animation-delay:${.15+n*.25}s"><svg viewBox="${v}" aria-hidden="true">${s}</svg><p><strong>${a}</strong>${b}</p></div>`).join('')}</div>`;
+/* THE SLIDES OF THE MIDTERM: the goal, the story, the questions, what can cost points, and getting ready */
+const viewer=(x,h,s)=>P(`M${x-62} 172Q${x-58} 128 ${x} 126Q${x+58} 128 ${x+62} 172Z`,s)+R(x-12,104,24,30,'#a8724c')+C(x,84,33,h);
+const artGoal=R(-128,-172,506,222,INK,16)+R(-116,-160,482,198,PAPER,8)+pop(.3,G('translate(-34 -48) scale(1.25)',pump)+G('translate(18 -112)',`<g class="beat">${C(0,0,19,RED)+R(-3,-11,6,13,PAPER,3)+C(0,8,3.4,PAPER)}</g>`))+
+  pop(.9,L('M68-61H100M84-77V-45',BUTTER,10))+pop(1.2,[0,1,2,3].map(y=>[0,1,2].map(x=>R(122+x*35,-118+y*30,31,25,y?'#e3ebf4':CORAL,4)+R(129+x*35,-109+y*30,16,6,y?'#8fa6c2':PAPER,3)).join('')).join(''))+
+  pop(1.7,L('M246-68H262M246-54H262',BUTTER,9))+pop(2,G('translate(312 -66)',C(0,0,38,'#fbe9c9')+P('M-20-6A20 20 0 1 1 20-6C20 6 10 8 10 20H-10C-10 8-20 6-20-6Z',BUTTER)+R(-10,22,20,6,INK,3)+R(-7,30,14,5,INK,2.5)))+
+  `<clipPath id="stage"><rect x="-400" y="-178" width="800" height="346"/></clipPath><g clip-path="url(#stage)">${person('s1',-262,-34,1.05,{...ERIC,look:9,mood:'open',ph:'neck'})}${G('translate(-262 100)',P('M-74-22H74L60 90H-60Z',CORAL)+R(-84,-34,168,16,INK,6)+C(0,26,15,BUTTER))}</g>`+
+  [['#2a1f1d','#2c5c68'],['#8a4b22',BUTTER],['#191d28','#4d9ad4'],['#5d4037','#c04829']].map(([h,s],i)=>viewer(-96+i*136,h,s)).join('');
+const chat=(x,f)=>pop(f,G(`translate(${x} -40)`,P('M-26-26H26Q36-26 36-16V12Q36 22 26 22H-4L-18 36L-16 22H-26Q-36 22-36 12V-16Q-36-26-26-26Z',INK)+words(0,10,'?',34,PAPER)));
+const bust=(id,o,n)=>`<clipPath id="k${id}"><rect x="-110" y="-80" width="220" height="143"/></clipPath><g clip-path="url(#k${id})">${person(id,-30,-14,.6,o)+n}</g>`;
+const TAG=G('translate(-30 -7) scale(.62)',L('M-34 50L0 72L34 50',BUTTER,6)+R(-46,70,92,60,INK,8)+R(-42,74,84,52,PAPER,5)+words(0,103,'CTO',29,CORAL));
+const cost=(n,s)=>s+pop(.9,C(34,-30,25,RED)+words(34,-21,'−'+n,n>9?24:28,PAPER)),IC='-58 -58 116 116';
+const clock=(k=1)=>G(`scale(${k})`,C(0,0,46,INK)+C(0,0,37,PAPER)+L('M0-30V-24M30 0H24M0 30V24M-30 0H-24','#8fa6c2',5)+L('M0-20V0L14 10',CORAL,7)+C(0,0,5,INK));
+const MIDSLIDES=[
+  ()=>SHOW(['Make us believe in your project',()=>artGoal,['Your problem','Is it worth solving?'],['Your data','Can it help you solve it?']]).replace('</h2>','</h2><p>You don’t need a model yet.</p>'),
+  ()=>`<h2>Tell your story in 8 minutes</h2><p>In a team, everyone presents.</p>`+cards([
+    ['The problem','Who has it, and what does it cost them?',P('M0-46Q6-46 10-39L48 30Q54 42 42 42H-42Q-54 42-48 30L-10-39Q-6-46 0-46Z',BUTTER)+R(-5,-20,10,34,INK,5)+C(0,28,6.5,INK),IC],
+    ['The data','Where does it come from? Can you access it today?',[0,1,2,3].map(y=>[0,1,2].map(x=>R(-46+x*32,-44+y*23,28,19,y?'#c9d8e8':CORAL,4)).join('')).join(''),IC],
+    ['The preparation','What did you clean or change, and why?',P('M-46-40H46L12 4V42L-12 30V4Z',TEAL)+R(-50,-48,100,14,INK,6)+C(-24,-52,0,INK),IC],
+    ['The findings','What did you learn that you didn’t know?',[[-44,30],[-20,52],[4,40]].map(([x,h],i)=>R(x,40-h,18,h,i===1?BUTTER:CORAL,3)).join('')+L('M26 14L46 40',INK,12)+C(10,-8,28,'#d9effb')+C(10,-8,24,PAPER)+L('M-3-6L7 5L24-17',GREEN,7)+L('M-18-8a28 28 0 1 0 56 0a28 28 0 1 0-56 0',INK,7),IC],
+    ['The next step','What’s your biggest risk?',L('M-26 46V-44',INK,8)+P('M-24-44H44L28-22L44 0H-24Z',RED)+L('M-46 46H46','#8fa6c2',7),IC]],'n5'),
+  ()=>`<h2>Then, answer three questions</h2><p>You may also have to change your code live, <mark>without GenAI</mark>.</p>`+cards([
+    ['A student: 1%','From another team. If nobody asks a meaningful one, this question is a 0.',bust('m1',{skin:'#5f3b2a',shade:'#47291d',hair:'#17110f',hs:'buzz',top:'#4f9f93',mood:'open',look:8},'')+chat(56,.8)],
+    ['The CTO: 2%','If your code isn’t running, this question is a 0.',bust('m2',{...CTO,mood:'open',look:8},TAG)+chat(56,1.2)],
+    ['The TA: 2%','About your problem, your data or your code.',bust('m3',{skin:'#8a5636',shade:'#6d4027',hair:'#1c1414',hs:'long',top:'#e8b84f',mood:'open',look:8},'')+chat(56,1.6)]]),
+  ()=>`<h2>What can cost you points</h2><p>The midterm is worth 20 points.</p>`+cards([
+    ['Your problem','It isn’t clear, or you don’t have access to your data yet.',cost(5,R(-46,-42,64,88,PAPER,8)+L('M-46-34Q-46-42-38-42H10Q18-42 18-34V38Q18 46 10 46H-38Q-46 46-46 38Z',INK,6)+words(-14,20,'?',52,CORAL)),IC],
+    ['Your code','You can’t explain it or change it live.',cost(5,R(-52,-34,92,74,INK,10)+L('M-28-10L-42 4L-28 18M12-10L26 4L12 18M-2-14L-14 22',TEAL,7)),IC],
+    ['Your time','You present for less than 7 minutes, or more than 9.',cost(5,G('translate(-8 6)',clock(.95))),IC],
+    ['GenAI','You use it in a way that isn’t approved. The case also goes to the Honor Council.',cost(10,R(-46,-22,72,60,TEAL,14)+L('M-10-22V-38',INK,6)+C(-10,-42,6,INK)+C(-26,4,7,INK)+C(6,4,7,INK)+L('M-24 22H4',INK,6)),IC]],'n4'),
+  ()=>`<h2>Get ready</h2>`+cards([
+    ['Week of February 22','During your class',R(-58,-66,116,126,'#bccbdb',16)+R(-58,-70,116,124,PAPER,16)+P('M-58-54Q-58-70-42-70H42Q58-70 58-54V-38H-58Z',CORAL)+words(0,-47,'Week of',19,PAPER)+words(0,-6,'Feb',26)+words(0,42,'22',50)],
+    ['12 minutes','8 to present (±1), and the rest for questions',G('scale(1.36)',clock())],
+    ['Upload before','Your slides, your notebooks with the cells executed, and your data',G('translate(0 4)',P('M-46 14V46Q-46 56-36 56H36Q46 56 46 46V14H30V40H-30V14Z',INK)+`<g class="rise">${P('M0-66L32-30H12V22H-12V-30H-32Z',BUTTER)}</g>`)]],'ready')+`<p class="mail"><b>The full rules are in the syllabus.</b>${assignment(MIDTERM)}</p>`];
+const slidesOf=c=>c.slides?c.slides():[...c.scenes.map(s=>()=>SHOW(s)),...(c.rules?[THREE,DATE,COUNTS]:[DATE])];
 let slide=null,again=false;
 function flip(n,rules){const c=STOPS[shown].info,deck=$('#deck'),S=slidesOf(c),last=S.length-1;
   if(n<0)return closeDeck(true);if(n>last){const j=to(1);closeDeck();return show(j)}
