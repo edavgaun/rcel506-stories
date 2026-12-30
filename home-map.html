@@ -85,6 +85,7 @@ a.item,.item{color:#fff;font-size:20px}.item{display:flex;align-items:center;jus
 .words{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 12px!important;text-align:left;font-size:18px!important;line-height:1.25;font-weight:500;visibility:hidden}.words.on{visibility:visible;animation:turn .45s cubic-bezier(.2,.9,.3,1.3)}@keyframes turn{from{opacity:0;transform:scale(.7)}}.words span{text-wrap:balance}.words svg{width:84px;height:92px;flex:none}.words strong{display:block;font-size:clamp(28px,3vw,38px);line-height:1.1;font-weight:800;letter-spacing:-.015em}
 .eric0{opacity:0;animation:say 2.1s 1.3s}@keyframes say{0%{opacity:0;transform:translateY(8px)}12%,88%{opacity:1;transform:none}100%{opacity:0}}
 .forgot{transform-box:fill-box;transform-origin:50% 100%;animation:forgot .3s 1.3s 6 alternate ease-in-out}@keyframes forgot{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
+.short{display:none}@media(max-width:480px){#back span{display:none}#back .short{display:inline}}
 /* the slides of a checkpoint */
 #deck{position:fixed;inset:0;z-index:1;background:var(--land);display:flex;flex-direction:column;padding:66px 20px 0}.deck .go{visibility:hidden}
 #slide{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2.2vh,22px);overflow:auto;text-align:center}
@@ -103,8 +104,8 @@ a.item,.item{color:#fff;font-size:20px}.item{display:flex;align-items:center;jus
 .trio>div,.day{animation:drop .55s backwards cubic-bezier(.2,.9,.3,1.25)}.pop{animation:luck .45s backwards cubic-bezier(.2,.9,.3,1.4);transform-box:fill-box;transform-origin:center}.beat{animation:beat .8s infinite alternate ease-in-out;transform-box:fill-box;transform-origin:center}@keyframes beat{to{transform:scale(1.16)}}
 .old{opacity:0;animation:swap 1.6s 1.4s backwards}@keyframes swap{0%,45%{opacity:1}55%,100%{opacity:0}}.new{animation:swapin 1.6s 1.4s backwards}@keyframes swapin{0%,45%{opacity:0}55%,100%{opacity:1}}.pen{transform:translate(40px,-2px);animation:pen 1.6s 1.4s backwards}@keyframes pen{0%,20%{transform:translate(-56px,-2px)}80%,100%{transform:translate(40px,-2px)}}
 @media(max-width:619px){#deck{padding-inline:14px}.trio{grid-template-columns:1fr;gap:10px}.trio>div{display:grid;grid-template-columns:42% 1fr;gap:14px;align-items:center;text-align:left}.trio svg{margin:0;max-height:19vh}.scene{flex-basis:auto}.points{gap:10px 16px}.points p{font-size:16px!important}#deck nav .back{min-width:100px;padding-inline:14px;font-size:17px}#dots button{width:20px}#dots [aria-current]::before{width:18px}}
-@media(max-height:440px){#deck{padding-top:12px}#slide{justify-content:flex-start;padding-top:0;gap:6px}#slide h2{font-size:25px;min-height:48px;display:flex;align-items:center;align-self:flex-end;margin-left:320px}#slide p{font-size:16px}.scene{flex:0 0 120px;min-height:0}.trio svg{max-height:96px;margin-bottom:4px}.page{width:130px;border-radius:14px}.page b{font-size:52px}.page i,.page u{font-size:15px;padding:.2em}.days{gap:20px}.day{flex-basis:340px;display:grid;grid-template-columns:auto 1fr;column-gap:14px;text-align:left}.page{grid-row:1/3;text-align:center}.day h3{margin:0;font-size:21px;align-self:end}.mail{margin-top:10px!important}.light i{width:48px;margin:5px 8px}#deck nav{padding:4px 0 6px}#deck nav .back{min-height:42px}}
-@media(max-width:619px) and (max-height:600px){.page b{font-size:58px}.day h3{margin-top:10px}#slide{gap:8px}.mail{gap:4px 12px}.light i{width:58px}#slide .light p{font-size:16px;line-height:1.2}}
+@media(max-height:440px){#deck{padding-top:12px}#slide{justify-content:flex-start;padding-top:0;gap:6px}#slide h2{font-size:25px;min-height:48px;display:flex;align-items:center;align-self:flex-end;margin-left:386px}#slide p{font-size:16px}.scene{flex:0 0 120px;min-height:0}.trio svg{max-height:96px;margin-bottom:4px}.page{width:130px;border-radius:14px}.page b{font-size:52px}.page i,.page u{font-size:15px;padding:.2em}.days{gap:20px}.day{flex-basis:340px;display:grid;grid-template-columns:auto 1fr;column-gap:14px;text-align:left}.page{grid-row:1/3;text-align:center}.day h3{margin:0;font-size:21px;align-self:end}.mail{margin-top:10px!important}.light i{width:48px;margin:5px 8px}#deck nav{padding:4px 0 6px}#deck nav .back{min-height:42px}}
+@media(max-width:619px) and (max-height:600px){.page b{font-size:50px}.day h3{margin-top:10px}#slide{gap:6px}#slide>p{font-size:15.5px}.mail{gap:4px 12px}.light i{width:58px}#slide .light p{font-size:16px;line-height:1.2}}
 @media(max-width:340px){#deck nav{gap:4px}#deck nav .back{padding-inline:10px;min-width:92px}#dots{gap:0}}
 .ghost.item{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink)}.ghost.item:hover{background:var(--sky)}
 .grow{animation:grow .6s backwards cubic-bezier(.2,.9,.3,1.1);transform-box:fill-box;transform-origin:50% 100%}@keyframes grow{from{transform:scaleY(0)}}
@@ -113,8 +114,8 @@ a.item,.item{color:#fff;font-size:20px}.item{display:flex;align-items:center;jus
 /* the scene where OWLET jumps in */
 #cap{position:fixed;left:0;right:0;margin:0;padding:0 20px;text-align:center;font-size:clamp(21px,2.4vw,32px);line-height:1.2;font-weight:500;text-wrap:balance;pointer-events:none;visibility:hidden;opacity:0}#cap strong{font-weight:800;display:block}
 .scene #cap{visibility:visible;opacity:1;transition:opacity .4s .5s}.scene .held #haze{opacity:0}.scene #open,.scene .back,.scene h1{visibility:hidden}
-@media(max-width:1039px){#kit{right:8px;top:8px;gap:6px}#kit button{flex-direction:column;justify-content:center;gap:1px;width:58px;height:56px;padding:0;font-size:12.5px;border-width:2px;border-radius:16px}#kit svg{width:32px;height:32px}h1{padding-inline:136px}}
-@media(max-width:619px){h1{padding:6px 132px 0 14px;text-align:left;align-items:flex-start}}
+@media(max-width:1279px){#kit{right:8px;top:8px;gap:6px}#kit button{flex-direction:column;justify-content:center;gap:1px;width:58px;height:56px;padding:0;font-size:12.5px;border-width:2px;border-radius:16px}#kit svg{width:32px;height:32px}h1{padding-inline:200px}}
+@media(max-width:619px){h1{padding:8px 8px 0 14px;text-align:left;display:block}h1::before{content:"";float:right;width:162px;height:58px}h1 small{display:block;margin-top:4px}#kit{gap:4px;right:6px}#kit button{width:52px;font-size:11.5px}}
 .beside #kit{right:auto;left:200px}
 /* a story opens on top of the map */
 #story{position:fixed;inset:0;z-index:5;background:var(--ink);display:flex;flex-direction:column}
@@ -130,19 +131,21 @@ a.item,.item{color:#fff;font-size:20px}.item{display:flex;align-items:center;jus
 <body>
 <main>
 <div id="map"><div id="world" class="now"><svg aria-hidden="true"></svg><h1><span><span class="mouse">Click</span><span class="touch">Tap</span> on any stop to see what’s inside</span><small>Modules, checkpoints, the midterm and the final presentation</small></h1></div></div>
-<button class="back" id="back" type="button" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to the map</button>
+<button class="back" id="back" type="button" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back to the map</span><span class="short">Map</span></button>
 <button class="back go" id="prev" type="button" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M16 9H3M8 3L2 9l6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></button>
 <button class="back go" id="next" type="button" hidden><span></span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<div id="kit"><button type="button" id="owlet" hidden><svg viewBox="-42 -44 84 88" aria-hidden="true"></svg>OWLET</button><button type="button" id="guide"><svg viewBox="-42 -44 84 88" aria-hidden="true"></svg>Syllabus</button><p id="soon" role="status"></p></div>
+<div id="kit"><button type="button" id="owlet" hidden><svg viewBox="-42 -44 84 88" aria-hidden="true"></svg>OWLET</button><button type="button" id="zoom" aria-label="Live class on Zoom"><svg viewBox="0 0 40 40" aria-hidden="true"></svg>Zoom</button><button type="button" id="guide"><svg viewBox="-42 -44 84 88" aria-hidden="true"></svg>Syllabus</button><p id="soon" role="status"></p></div>
 <p id="cap"><strong>OWLET joins the team!</strong> Don’t forget to check his work.</p>
 <section id="open" aria-labelledby="name" hidden><h2 id="name" tabindex="-1"></h2><p id="about"></p><ul id="items"></ul><div id="info" hidden></div></section>
 <section id="deck" aria-label="Checkpoint" hidden><div id="slide"></div><nav><button type="button" class="back" id="bwd"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M16 9H3M8 3L2 9l6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button><div id="dots"></div><button type="button" class="back" id="fwd"><span>Next</span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></nav></section>
 </main>
-<div id="story" hidden><div><button class="back" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to the map</button></div></div>
+<div id="story" hidden><div><button class="back" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back to the map</span><span class="short">Map</span></button></div></div>
 <script>
 {
 /* THE TWO COMPANIONS. Paste the complete Canvas link between the quotes. While it's empty, the button says "coming soon". */
 const SYLLABUS_LINK='https://canvas.rice.edu/courses/97510/assignments/syllabus';
+/* the Canvas page with the Zoom access, NEVER the Zoom address: this file is public */
+const ZOOM_LINK='https://canvas.rice.edu/courses/97510/modules/items/1250716';
 const OWLET_LINK='https://canvas.rice.edu/courses/97510/modules/items/1251502';
 /* WHAT DROPS FROM EACH MODULE, as groups. A group with one link opens it; a group with more shows its list.
    Each link is [name, number of the item in Canvas]. The numbers belong to this course: a new course in Canvas has new ones. */
@@ -672,7 +675,7 @@ const EMAIL=['ea37','rice.edu'].join('@');
 const mail=c=>{const n=CHECKPOINTS.indexOf(c)+1,q=encodeURIComponent;return `<p class="mail"><b>No time scheduled yet?</b><a class="item" target="_top" href="mailto:${EMAIL}?subject=${q(`RCEL 506: schedule my time for Checkpoint ${n}`)}&body=${q(`Hello Professor,\r\n\r\nI would like to schedule my time for Checkpoint ${n}: ${c.name}.\r\n\r\nIn person (${c.inPerson}) or online (${c.online}): \r\nTimes that work for me: \r\nMy name: \r\n\r\nThank you.`)}">Email your professor</a>${c.rules?'':'<button type="button" class="item ghost" id="rules">See the rules</button>'}</p>`};
 const SHOW=([h,art,...p])=>`<h2>${h}</h2>${picture(art())}<div class="points">${p.map(([a,b])=>`<p><strong>${a}</strong>${b}</p>`).join('')}</div>`;
 const THREE=()=>`<h2>You’ll do three things</h2><div class="trio">${DO.map(([a,b,s],n)=>`<div style="animation-delay:${.2+n*.4}s"><svg viewBox="-104 -72 208 136" aria-hidden="true">${s}</svg><p><strong>${a}</strong>${b}</p></div>`).join('')}</div>`;
-const DATE=c=>`<h2>Save the date</h2>${c.recover?'':'<p>This is the last checkpoint, so there’s no recovery this time.</p>'}<div class="days">${day(c.inPerson,'In person','At the ION, outside class time',0)}${day(c.online,'Online',c.rules?'Book your slot. If you don’t, it counts as missed.':'Book your slot',1)}</div>${mail(c)}`;
+const DATE=c=>`<h2>Save the date</h2>${c.recover?'':'<p>Last checkpoint: no recovery this time</p>'}<div class="days">${day(c.inPerson,'In person','At the ION, outside class time',0)}${day(c.online,'Online',c.rules?'Book your slot. If you don’t, it counts as missed.':'Book your slot',1)}</div>${mail(c)}`;
 const COUNTS=c=>`<h2>${c.rules?'How it counts':c.recover?'Same rules as before':'One rule is different'}</h2>${c.rules?'':'<p>Show it, explain it, and change it live without GenAI.</p>'}<div class="light">${[[GREEN,'Approved: 2.5%','You get full credit.'],c.recover?[BUTTER,'Sent back: 0 that day',`You can recover up to half ${c.recover}: ask for it, and make a new live change without GenAI.`]:['#2d2d5c','No second chance','This is the last checkpoint. If it isn’t approved, you get 0 and you can’t recover it.'],[RED,'Missed: 0','No recovery. Two missed checkpoints are an F for the course.']].map(([f,a,s],n)=>`<i style="--on:${f};animation-delay:${.4+n*.7}s"></i><p style="animation-delay:${.4+n*.7}s"><strong>${a}</strong>${s}</p>`).join('')}</div>`;
 /* Checkpoint 1 explains the rules; the others only have a button to see them again */
 const slidesOf=c=>[...c.scenes.map(s=>()=>SHOW(s)),...(c.rules?[THREE,DATE,COUNTS]:[DATE])];
@@ -771,10 +774,10 @@ function pickup(){
 /* the car continues to Module 1; a click or Escape skips the scene */
 function go(){scene=null;$('#fly')?.remove();flying=false;document.body.classList.remove('scene');show(1,true)}
 /* the two buttons that stay on every stop */
-[['#guide',SYLLABUS_LINK,'The syllabus is coming soon'],['#owlet',OWLET_LINK,'OWLET is coming soon']].forEach(([q,url,soon])=>{const b=$(q);let off;
+[['#guide',SYLLABUS_LINK,'The syllabus is coming soon'],['#owlet',OWLET_LINK,'OWLET is coming soon'],['#zoom',ZOOM_LINK,'Zoom is coming soon']].forEach(([q,url,soon])=>{const b=$(q);let off;
   b.onclick=()=>{if(url){window.open(url,'_top');return}
     const s=$('#soon');s.textContent=soon;s.classList.add('on');clearTimeout(off);off=setTimeout(()=>s.classList.remove('on'),3000)}});
-$('#guide svg').innerHTML=guide;$('#owlet svg').innerHTML=bird(0,40,82);
+$('#guide svg').innerHTML=guide;$('#zoom svg').innerHTML=R(1,9,25,22,CORAL,6)+P('M28 17L37 11Q39 10 39 12V28Q39 30 37 29L28 23Z',CORAL)+C(9,16,2.6,PAPER);$('#owlet svg').innerHTML=bird(0,40,82);
 function leave(){closeDeck();if(scene)return go();if(shown==null)return;const i=shown;
   /* on a phone, come back to the part of the map where Eric is */
   map.scrollTop=pts[i][1]-H/2;look(true);void world.offsetWidth;shown=null;point();open.hidden=back.hidden=true;map.classList.remove('held');;look();if(off)rejoin();else if(flying)stopFlight(),company();btns[i].focus({preventScroll:true})}
