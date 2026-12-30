@@ -34,6 +34,7 @@ h1 small{font-size:clamp(14px,1.35vw,19px);font-weight:500;letter-spacing:0;text
 @keyframes call{from{box-shadow:0 3px 0 #7c7e7f,0 0 0 0 #e9a139}70%,to{box-shadow:0 3px 0 #7c7e7f,0 0 0 16px #e9a13900}}
 .cp,.between{z-index:1}#info .link{grid-column:1/-1;display:flex;justify-content:center;margin:0;padding-bottom:6px}#info .item{font-size:18px;min-height:50px;width:auto;padding:8px 34px}.cp b{padding:.3em .6em;font-size:.96em;background:var(--gold);color:var(--ink);box-shadow:0 3px 0 var(--ink)}.cp:hover b{background:#f4b95c}.cp:active b{box-shadow:0 0 0 var(--ink)}
 #info{margin-top:18px;padding:0 4px 24px;width:min(100%,1060px);line-height:1.35;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px 34px;overflow:auto;flex:0 1 auto;text-align:left;align-content:start}
+#items .fell{padding-bottom:8px}#items li:has(.fell){flex-direction:column;align-items:center}.fell{line-height:1.35;font-weight:500}#info .fell,#items .fell{grid-column:1/-1;justify-self:center;max-width:760px;margin:0;text-align:center;text-wrap:balance;font-size:clamp(17px,1.5vw,20px)}#info .fell strong,#items .fell strong{display:block;font-weight:800}
 #info h3{margin:0;font-size:19px;line-height:1.15;font-weight:800}#info p{font-size:clamp(16px,1.35vw,18px);line-height:1.35;font-weight:500;margin:.4em 0 0}#info b{font-weight:700}
 @media(max-width:619px){.cp b{font-size:12.5px;padding:.4em .5em}}
 .pic{transition:transform .2s;transform-box:fill-box;transform-origin:50% 100%}.pic.up{transform:scale(1.09)}
@@ -67,7 +68,54 @@ a.item,.item{color:#fff;font-size:20px}.item{display:flex;align-items:center;jus
 @media(hover:hover){.go:hover{background:var(--ink);color:#fff}}.go svg{width:20px;height:20px;flex:none}
 #prev{left:3%}#next{right:3%}
 .low-go .go{bottom:8px}.low-go #prev{left:10px}.low-go #next{right:10px}.low-go #open{bottom:68px}
-@media(max-width:360px){.go{font-size:16px;padding:6px 12px}}
+@media(max-width:360px){#back{font-size:15px;padding:6px 13px 6px 10px;gap:6px;left:8px}.go{font-size:16px;padding:6px 12px}}
+/* the syllabus and OWLET, always in the corner */
+#kit{position:fixed;right:14px;top:10px;z-index:3;display:flex;gap:8px}
+#kit button{display:flex;align-items:center;gap:7px;height:50px;padding:0 15px 0 9px;border-radius:99px;background:#fff;color:var(--ink);border:3px solid var(--ink);font-weight:700;font-size:17px;line-height:1}
+#kit svg{width:36px;height:36px;flex:none}
+@media(hover:hover){#kit button:hover{background:var(--sky)}}
+#owlet{animation:hello .5s cubic-bezier(.2,.9,.3,1.5)}@keyframes hello{from{transform:scale(0)}}
+#soon{position:absolute;right:0;top:100%;margin:8px 0 0;white-space:nowrap;background:var(--ink);color:#fff;border-radius:12px;padding:8px 14px;font-size:16px;visibility:hidden;opacity:0;transition:opacity .2s}#soon.on{visibility:visible;opacity:1}
+/* OWLET on the ground: dizzy, or saying good luck at the final */
+.orbit{animation:orbit 2.2s linear infinite}@keyframes orbit{0%{transform:translate(25.0px,0.0px)}12.5%{transform:translate(17.7px,4.2px)}25%{transform:translate(0.0px,6.0px)}37.5%{transform:translate(-17.7px,4.2px)}50%{transform:translate(-25.0px,0.0px)}62.5%{transform:translate(-17.7px,-4.2px)}75%{transform:translate(-0.0px,-6.0px)}87.5%{transform:translate(17.7px,-4.2px)}100%{transform:translate(25.0px,-0.0px)}}
+.curl{transform-box:fill-box;transform-origin:center;animation:curl 1.4s linear infinite}@keyframes curl{to{transform:rotate(360deg)}}
+.sway{transform-origin:0 38px;animation:sway 1.7s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(6deg)}}
+.hop{animation:hop .45s ease-out 4 alternate}@keyframes hop{to{transform:translateY(-6px)}}
+.luck{animation:luck .5s backwards .25s cubic-bezier(.2,.9,.3,1.5);transform-box:fill-box;transform-origin:50% 100%}@keyframes luck{from{transform:scale(0)}}
+.words{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 12px!important;text-align:left;font-size:18px!important;line-height:1.25;font-weight:500;visibility:hidden}.words.on{visibility:visible;animation:turn .45s cubic-bezier(.2,.9,.3,1.3)}@keyframes turn{from{opacity:0;transform:scale(.7)}}.words span{text-wrap:balance}.words svg{width:84px;height:92px;flex:none}.words strong{display:block;font-size:clamp(28px,3vw,38px);line-height:1.1;font-weight:800;letter-spacing:-.015em}
+.eric0{opacity:0;animation:say 2.1s 1.3s}@keyframes say{0%{opacity:0;transform:translateY(8px)}12%,88%{opacity:1;transform:none}100%{opacity:0}}
+.forgot{transform-box:fill-box;transform-origin:50% 100%;animation:forgot .3s 1.3s 6 alternate ease-in-out}@keyframes forgot{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
+/* the slides of a checkpoint */
+#deck{position:fixed;inset:0;z-index:1;background:var(--land);display:flex;flex-direction:column;padding:66px 20px 0}.deck .go{visibility:hidden}
+#slide{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2.2vh,22px);overflow:auto;text-align:center}
+#slide h2{margin:0;font-size:clamp(27px,3.7vw,50px);line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+#slide p{margin:0;font-size:clamp(17px,1.6vw,22px);line-height:1.25;font-weight:500;text-wrap:balance}#slide strong{display:block;font-size:1.35em;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+#deck nav{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;width:min(100%,760px);margin:0 auto;padding:10px 0 14px}#deck nav .back{flex:none;min-width:112px;white-space:nowrap;justify-content:center;min-height:50px;font-size:18px;font-weight:700}#bwd{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink)}#bwd:hover{background:var(--sky)}
+#dots{display:flex;gap:2px}#dots button{width:30px;height:34px;padding:0;background:none;display:grid;place-items:center;border-radius:99px}#dots button::before{content:"";width:12px;height:12px;border-radius:99px;background:#a9bbd0}#dots [aria-current]::before{width:26px;background:var(--gold)}
+.scene{width:min(100%,860px);flex:0 1 380px;min-height:150px}.points{display:grid;grid-template-columns:1fr 1fr;gap:10px 44px;width:min(100%,860px)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;width:min(100%,1020px)}.trio svg{width:100%;max-height:34vh;margin-bottom:12px}
+.days{display:flex;justify-content:center;gap:clamp(18px,8vw,110px)}.day{flex:0 1 270px;min-width:0}.day h3{margin:16px 0 2px;font-size:clamp(21px,2.2vw,29px);line-height:1.1;font-weight:800}
+.page{width:min(100%,220px);margin:auto;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 6px 0 #bccbdb}.page>*{display:block;font-style:normal;text-decoration:none}.page i{background:var(--rich);color:#fff;font-size:clamp(17px,1.9vw,23px);font-weight:700;padding:.4em}.page b{font-size:clamp(76px,9.5vw,124px);line-height:1;font-weight:800;letter-spacing:-.04em;padding-top:.04em}.page u{font-size:clamp(17px,1.7vw,21px);font-weight:600;padding:0 0 .7em}
+.mail{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 16px;margin-top:clamp(0px,1.5vh,14px)!important}.mail b{font-weight:700}.mail .item{width:auto;min-height:48px;padding:8px 26px;font-size:18px}
+.light{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 clamp(18px,3vw,38px);width:min(100%,800px);text-align:left;position:relative;isolation:isolate}.light::before{content:"";grid-column:1;grid-row:1/4;align-self:stretch;background:var(--deep);border-radius:28px;z-index:-1}
+.light i{grid-column:1;width:clamp(70px,12.5vh,104px);aspect-ratio:1;margin:clamp(7px,1.3vh,12px);border-radius:50%;background:var(--on);animation:lamp .5s backwards}.light i:nth-of-type(1),.light p:nth-of-type(1){grid-row:1}.light i:nth-of-type(2),.light p:nth-of-type(2){grid-row:2}.light i:nth-of-type(3),.light p:nth-of-type(3){grid-row:3}.light p{grid-column:2;animation:rise .5s backwards}
+@keyframes lamp{from{background:#2d2d5c}}@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.trio>div,.day{animation:drop .55s backwards cubic-bezier(.2,.9,.3,1.25)}.pop{animation:luck .45s backwards cubic-bezier(.2,.9,.3,1.4);transform-box:fill-box;transform-origin:center}.beat{animation:beat .8s infinite alternate ease-in-out;transform-box:fill-box;transform-origin:center}@keyframes beat{to{transform:scale(1.16)}}
+.old{opacity:0;animation:swap 1.6s 1.4s backwards}@keyframes swap{0%,45%{opacity:1}55%,100%{opacity:0}}.new{animation:swapin 1.6s 1.4s backwards}@keyframes swapin{0%,45%{opacity:0}55%,100%{opacity:1}}.pen{transform:translate(40px,-2px);animation:pen 1.6s 1.4s backwards}@keyframes pen{0%,20%{transform:translate(-56px,-2px)}80%,100%{transform:translate(40px,-2px)}}
+@media(max-width:619px){#deck{padding-inline:14px}.trio{grid-template-columns:1fr;gap:10px}.trio>div{display:grid;grid-template-columns:42% 1fr;gap:14px;align-items:center;text-align:left}.trio svg{margin:0;max-height:19vh}.scene{flex-basis:auto}.points{gap:10px 16px}.points p{font-size:16px!important}#deck nav .back{min-width:100px;padding-inline:14px;font-size:17px}#dots button{width:20px}#dots [aria-current]::before{width:18px}}
+@media(max-height:440px){#deck{padding-top:12px}#slide{justify-content:flex-start;padding-top:0;gap:6px}#slide h2{font-size:25px;min-height:48px;display:flex;align-items:center;align-self:flex-end;margin-left:320px}#slide p{font-size:16px}.scene{flex:0 0 120px;min-height:0}.trio svg{max-height:96px;margin-bottom:4px}.page{width:130px;border-radius:14px}.page b{font-size:52px}.page i,.page u{font-size:15px;padding:.2em}.days{gap:20px}.day{flex-basis:340px;display:grid;grid-template-columns:auto 1fr;column-gap:14px;text-align:left}.page{grid-row:1/3;text-align:center}.day h3{margin:0;font-size:21px;align-self:end}.mail{margin-top:10px!important}.light i{width:48px;margin:5px 8px}#deck nav{padding:4px 0 6px}#deck nav .back{min-height:42px}}
+@media(max-width:619px) and (max-height:600px){.page b{font-size:58px}.day h3{margin-top:10px}#slide{gap:8px}.mail{gap:4px 12px}.light i{width:58px}#slide .light p{font-size:16px;line-height:1.2}}
+@media(max-width:340px){#deck nav{gap:4px}#deck nav .back{padding-inline:10px;min-width:92px}#dots{gap:0}}
+.ghost.item{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink)}.ghost.item:hover{background:var(--sky)}
+.grow{animation:grow .6s backwards cubic-bezier(.2,.9,.3,1.1);transform-box:fill-box;transform-origin:50% 100%}@keyframes grow{from{transform:scaleY(0)}}
+.run{animation:run 2.4s .3s backwards cubic-bezier(.3,.1,.3,1)}@keyframes run{from{transform:translateX(var(--far))}}
+.lens{animation:lens 3.2s .5s backwards ease-in-out}@keyframes lens{0%{transform:translate(-240px,-60px)}35%{transform:translate(-190px,-90px)}65%{transform:translate(150px,-90px)}100%{transform:none}}
+/* the scene where OWLET jumps in */
+#cap{position:fixed;left:0;right:0;margin:0;padding:0 20px;text-align:center;font-size:clamp(21px,2.4vw,32px);line-height:1.2;font-weight:500;text-wrap:balance;pointer-events:none;visibility:hidden;opacity:0}#cap strong{font-weight:800;display:block}
+.scene #cap{visibility:visible;opacity:1;transition:opacity .4s .5s}.scene .held #haze{opacity:0}.scene #open,.scene .back,.scene h1{visibility:hidden}
+@media(max-width:1039px){#kit{right:8px;top:8px;gap:6px}#kit button{flex-direction:column;justify-content:center;gap:1px;width:58px;height:56px;padding:0;font-size:12.5px;border-width:2px;border-radius:16px}#kit svg{width:32px;height:32px}h1{padding-inline:136px}}
+@media(max-width:619px){h1{padding:6px 132px 0 14px;text-align:left;align-items:flex-start}}
+.beside #kit{right:auto;left:200px}
 /* a story opens on top of the map */
 #story{position:fixed;inset:0;z-index:5;background:var(--ink);display:flex;flex-direction:column}
 #story div{flex:none;padding:4px 8px}#story .back{background:#fff;color:var(--ink)}#story .back:hover{background:var(--sky)}
@@ -85,11 +133,17 @@ a.item,.item{color:#fff;font-size:20px}.item{display:flex;align-items:center;jus
 <button class="back" id="back" type="button" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to the map</button>
 <button class="back go" id="prev" type="button" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M16 9H3M8 3L2 9l6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></button>
 <button class="back go" id="next" type="button" hidden><span></span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div id="kit"><button type="button" id="owlet" hidden><svg viewBox="-42 -44 84 88" aria-hidden="true"></svg>OWLET</button><button type="button" id="guide"><svg viewBox="-42 -44 84 88" aria-hidden="true"></svg>Syllabus</button><p id="soon" role="status"></p></div>
+<p id="cap"><strong>OWLET joins the team!</strong> Don’t forget to check his work.</p>
 <section id="open" aria-labelledby="name" hidden><h2 id="name" tabindex="-1"></h2><p id="about"></p><ul id="items"></ul><div id="info" hidden></div></section>
+<section id="deck" aria-label="Checkpoint" hidden><div id="slide"></div><nav><button type="button" class="back" id="bwd"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M16 9H3M8 3L2 9l6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button><div id="dots"></div><button type="button" class="back" id="fwd"><span>Next</span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></nav></section>
 </main>
 <div id="story" hidden><div><button class="back" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to the map</button></div></div>
 <script>
 {
+/* THE TWO COMPANIONS. Paste the complete Canvas link between the quotes. While it's empty, the button says "coming soon". */
+const SYLLABUS_LINK='https://canvas.rice.edu/courses/97510/assignments/syllabus';
+const OWLET_LINK='https://canvas.rice.edu/courses/97510/modules/items/1251502';
 /* WHAT DROPS FROM EACH MODULE, as groups. A group with one link opens it; a group with more shows its list.
    Each link is [name, number of the item in Canvas]. The numbers belong to this course: a new course in Canvas has new ones. */
 const CANVAS='https://canvas.rice.edu/courses/97510/modules/items/';
@@ -354,29 +408,39 @@ const ITEMS={
     ['Feedback survey',[["Module 12 Feedback Survey", 1250960]]],
   ],
   final:[
-    ['Instructions',[["Final Presentation", 1250752]]],
+    ['Open the assignment',[["Final Presentation", 1250752]]],
   ],
 };
 
 /* THE FOUR CHECKPOINTS. Change the dates here every semester. */
 const CHECKPOINTS=[
-  {after:2, name:'Your problem and your data', inPerson:'Thursday, January 28', online:'Friday, January 29', recover:'at Checkpoint 2',
-   show:'Explain the problem you want to solve and who has it. Show your data loaded in your notebook, and explain where it comes from and what each important variable means.'},
-  {after:4, name:'What your data is telling you', inPerson:'Thursday, February 18', online:'Friday, February 19', recover:'at your midterm presentation',
-   show:'Show the charts that helped you understand your data, and explain what you learned from them. Show what you’ve cleaned or changed so far, and why.'},
-  {after:9, name:'Your first model', inPerson:'Thursday, April 1', online:'Friday, April 2', recover:'at Checkpoint 4',
-   show:'Show how you used your midterm feedback. Run your first model, explain why it’s the right type for your problem, and compare it with a baseline model.'},
-  {after:12, name:'Ready for the final', inPerson:'Thursday, April 22', online:'Friday, April 23', recover:'at your final presentation',
-   show:'Explain what your results mean, how you know you can trust them, and who would use your solution. Your project should be complete enough to present.'},
+  {after:2, rules:true, fell:['OWLET fell from the car!','At the checkpoint, you explain your code without GenAI, and that includes him. Practice with him before. After the speed bump, he joins you again.'],
+   scenes:[['Show your problem and your data',()=>artData,['Your problem','What is it? Who has it?'],['Your data','Where does it come from? What does each variable mean?']]],
+   name:'Your problem and your data', inPerson:'Thursday, January 28', online:'Friday, January 29', recover:'at Checkpoint 2'},
+  {after:4, fell:['OWLET fell again!','He was looking at a chart, not at the road. This time, you explain the charts without him.'],
+   scenes:[['What is your data telling you?',()=>artCharts,['Your charts','Which ones helped you understand your data?'],['What you learned','What did you find in them?']],
+     ['What did you change?',()=>artClean,['Your cleaning','What did you clean or change so far?'],['Your reasons','Why did you do it?']]],
+   name:'What your data is telling you', inPerson:'Thursday, February 18', online:'Friday, February 19', recover:'at your midterm presentation'},
+  {after:9, fell:['There he goes again!','OWLET is fine, he’s getting used to it. Your first model is yours to explain.'],
+   scenes:[['Show how you used your feedback',()=>artFeedback,['From your midterm','What feedback did you get?'],['In your project','What’s different now?']],
+     ['Run your first model',()=>artRace,['Your model','Why is it the right type for your problem?'],['Your baseline','How do the two compare?']]],
+   name:'Your first model', inPerson:'Thursday, April 1', online:'Friday, April 2', recover:'at Checkpoint 4'},
+  {after:12, fell:['OWLET’s last speed bump!','He knows how to land by now. And you know how to explain your project without him.'],
+   scenes:[['Can we trust your results?',()=>artTrust,['Your results','What do they mean?'],['Your proof','How do you know you can trust them?']],
+     ['Who would use it?',()=>artUser,['Your user','Who would use your solution?'],['Your project','Is it complete enough to present?']]],
+   name:'Ready for the final', inPerson:'Thursday, April 22', online:'Friday, April 23'},
 ];
 /* THE MIDTERM, between Modules 6 and 7. */
 const MIDTERM={after:6, name:'Your problem, data and EDA (Exploratory Data Analysis)', link:1250751,
   text:`<div><h3>What to show</h3><p>Present your problem, your data and your EDA to the whole class. You don’t need a model yet.</p><p>Have your notebook open and running before you start.</p></div>
   <div><h3>When</h3><p>The week of February 22.</p><p>You have 12 minutes in total: 8 to present (±1 minute), and then the questions.</p></div>
   <div><h3>How it counts</h3><p>The midterm is worth 20% of your course grade.</p><p>You’ll get at least three questions: one from a student of another team, one from the CTO and one from the TA.</p><p>The full rules are in the syllabus.</p></div>`};
-const expected=c=>c.text?c.text+`<p class="link"><a class="item" target="_top" href="${CANVAS+c.link}">Open the assignment</a></p>`:`<div><h3>What to show</h3><p>${c.show}</p><p>Bring your notebook open and running. You’ll be asked to explain your code and change something live.</p></div>
-  <div><h3>When</h3><p><b>In person:</b> ${c.inPerson}, at the ION, outside class time.</p><p><b>Online:</b> ${c.online}, by request. If you don’t book a slot, it counts as missed.</p></div>
-  <div><h3>How it counts</h3><p>This checkpoint is mandatory and worth 2.5% of your grade.</p><p><b>Approved:</b> full credit.</p><p><b>Sent back:</b> 0 that day. You can recover up to half ${c.recover}, with a new live change to your code, without GenAI. You have to ask for it.</p><p><b>Missed:</b> 0, with no recovery. If you miss two checkpoints, you get an F for the course.</p></div>`;
+/* the note about OWLET, in each place where he can't be used */
+const NOTES={
+  midterm:['OWLET can’t present for you!','Practice with him before: he can ask you the difficult questions. But when you present, answer and change your code live, it’s only you and your team.'],
+  final:['OWLET gets off the car and wishes you good luck!','He can help you practice before, but this moment is yours: you tell the story, you answer the questions and you change your code live.</p><p class="words"><svg viewBox="-64 -78 128 140" aria-hidden="true"></svg><span>OWLET is so easily distracted! But you’re ready.<strong>You got this!</strong></span>']};
+const note=(w,n=NOTES[w])=>`<p class="fell"><strong>${n[0]}</strong> ${n[1]}</p>`;
+const expected=c=>c.text?note('midterm')+c.text+`<p class="link"><a class="item" target="_top" href="${CANVAS+c.link}">Open the assignment</a></p>`:`${note(0,c.fell)}<p class="link"><button type="button" class="item" id="slides">See what to do</button></p>`;
 
 const $=(q,r=document)=>r.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
@@ -442,6 +506,16 @@ const PLACES=['Hospital','Wind farms','Space','Insurance','Tortilla chips','Airl
 const TOPICS=['Data science and Python','Types of data','Exploring data','Data visualization','Probability','Hypothesis testing','AI fundamentals','Regression','Classification','Ensembles','Unsupervised learning','AI in business'];
 
 const CAR=suitcase(-16,-62,CORAL,.4)+suitcase(20,-60,TEAL,.36)+P('M-34-34Q-32-40-26-40H22Q28-40 34-28L42-8H-44Z',PAPER)+G('translate(6 -18) scale(.27)',P(HEAD,ERIC.skin)+HAIR.short[1](ERIC.hair)+face({mood:'smile',look:8})+PHONES.on[1]())+P('M-58-10H48Q60-8 60 6V18H-58Z',BUTTER)+R(-58,8,118,10,INK,2,'opacity=".2"')+C(56,2,5,PAPER)+wheel(-32,20,12)+wheel(34,20,12);
+const folk={};
+const person=(id,x,y,k,o)=>{folk[id]=o;const [bk,fr]=HAIR[o.hs];
+  return G(`translate(${x} ${y}) scale(${k})`,
+   bk(o.hair)+(o.ph&&o.ph!=='on'?`<g class="pn">${PHONES.neck[0]()}</g>`:'')+
+   P('M-24 30L24 30L26 86L-26 86Z',o.shade)+
+   P('M-102 210C-104 112-72 84-26 72Q0 92 26 72C72 84 104 112 102 210Z',o.top)+
+   P('M52 82C84 94 103 122 102 210L62 210C66 150 66 110 52 82Z',INK,'opacity=".16"')+
+   (o.hood?L('M-32 74Q0 112 32 74',o.hood,13)+(o.strings?L('M-14 100V132M14 100V128','#fff',4)+C(-14,134,4,GRAY)+C(14,130,4,GRAY):''):o.collar?P('M-26 72L0 112L26 72L38 78L10 140L0 122L-10 140L-38 78Z',o.collar):'')+
+   C(-42,2,9,o.skin)+C(42,2,9,o.shade)+P(HEAD,o.skin)+P('M42-12C42 30 22 54 0 54C20 40 30 8 26-46C37-38 42-26 42-12Z',o.shade,'opacity=".6"')+
+   (o.hs==='beard'?fr(o.hair)+`<g data-face="${id}">${face(o)}</g>`:`<g data-face="${id}">${face(o)}</g>`+fr(o.hair))+(o.ph==='both'?`<g class="pn">${PHONES.neck[1]()}</g><g class="po">${PHONES.on[1]()}</g>`:o.ph?PHONES[o.ph][1]():''),`data-p="${id}"`)};
 
 /* ---------- Module 0: the window of the plane ---------- */
 
@@ -452,6 +526,13 @@ const plane='<defs><clipPath id="glass"><rect x="-29" y="-49" width="58" height=
  [[-19,0],[-3,-10],[-3,-3],[4,-5],[12,-14],[12,-6],[19,0],[-24,14],[-14,18],[-5,13],[5,19],[13,14],[22,17],[-9,24],[9,25]].map(([x,y],i)=>C(x,y,1.5,i%3?BUTTER:CORAL)).join('')+'</g>';
 /* ---------- the end of the road: the screen of the final presentation ---------- */
 const finale=L('M-30 40L-14 10M30 40L14 10M0 10V34',INK,5)+R(-52,-50,104,66,INK,5)+R(-47,-45,94,56,'#ffffff',2)+[[-36,16],[-20,26],[-4,22],[12,36]].map(([x,h],i)=>R(x,5-h,11,h,i===3?BUTTER:CORAL)).join('')+L('M-36-20L-14-30L2-27L30-40',INK,3)+L('M20-41L31-40L27-30',INK,3)+R(-57,-56,114,9,BUTTER,4);
+/* the syllabus: a travel guide */
+const guide=R(-25,-34,56,74,INK,5)+R(-24,-34,52,70,PAPER,4)+R(-30,-38,56,74,CORAL,5)+R(-30,-38,10,74,INK,5,'opacity=".35"')+L('M-10 24Q14 20 2 4T6-10',PAPER,4,'stroke-dasharray="1 8"')+P('M6-6Q-7-18-7-23A13 13 0 0 1 19-23Q19-18 6-6Z',BUTTER)+C(6,-23,5,PAPER);
+/* OWLET (Edgar's drawing) and the small suitcase */
+const OWL='data:image/webp;base64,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';
+const bird=(x,y,h)=>`<image href="${OWL}" x="${x-h*.3775}" y="${y-h}" width="${h*.755}" height="${h}"/>`;
+const bag=(x,y,s)=>suitcase(x,y,'#c04829',s);
+const waiting=bag(38,20,.32)+bird(0,40,82);
 /* the midterm: a stand with a microphone */
 const lectern=L('M8-30Q10-48-4-50',INK,3.5)+C(-6,-50,5.5,INK)+P('M-34-30H34L26-8H-26Z',CORAL)+P('M-22-8H22L18 34H-18Z','#4d9ad4')+P('M6-8H22L18 34H6Z',INK,'opacity=".16"')+R(-26,33,52,8,CORAL,2)+C(0,12,9,BUTTER);
 /* a checkpoint is a road sign beside its speed bump */
@@ -493,9 +574,14 @@ const bumps=w=>{const b=15*Math.max(k,.6),h=w+12;
     return G(`translate(${q.x} ${q.y}) rotate(${a})`,R(-b,-h/2+4,b*2,h,INK,b*.8,'opacity=".3"')+R(-b,-h/2,b*2,h,BUTTER,b*.8)+`<clipPath id="bc${i}"><rect x="${-b}" y="${-h/2}" width="${b*2}" height="${h}" rx="${b*.8}"/></clipPath><g clip-path="url(#bc${i})">`+[0,1,2,3].map(n=>L(`M${-b*1.3} ${-h/2+(n+.8)*h/3.6}L${b*1.3} ${-h/2+n*h/3.6}`,INK,h/9)).join('')+'</g>')}).join('')};
 const park=()=>{const p=road.getPointAtLength(car),up=humps.reduce((m,l)=>Math.max(m,1-Math.abs(car-l)/(34*k)),0),q={x:p.x,y:p.y-up*11*k};done.setAttribute('stroke-dashoffset',done.getTotalLength()-car);
   $('#car').setAttribute('transform',`translate(${q.x} ${q.y-15*k}) scale(${dir*.62*k} ${.62*k})`)};
+/* OWLET waits beside the road after Module 0, jumps into the car, and the car continues to Module 1.
+   He always waits there when the car is at Module 0. This browser only remembers his button in the corner. */
+let joined=false,riding=false,flying=false,scene=null,off=false,flight=0;try{joined=localStorage.getItem('rcel506-owlet')==='1'}catch{}
+const join=()=>{joined=riding=true;try{localStorage.setItem('rcel506-owlet','1')}catch{}};
+const company=()=>{$('#mate').style.display=riding?'':'none';$('#seat').style.display=off||flying?'none':'';if(!off){$('#fallen').innerHTML='';$('#left').classList.remove('forgot');$('#left').style.display=''}$('#wait').style.display=riding||flying?'none':'';$('#owlet').hidden=!joined};
 function lay(){
   W=map.clientWidth;H=map.clientHeight;world.style.setProperty('--fs',clamp(W*.0135,14,18)+'px');
-  const phone=W<620,mid=!phone&&W<900,rows=phone?[2,2,2,2,1,2,1,2]:mid?[2,2,2,3,3,2]:[4,5,5],head=phone?82:clamp(H*.125,68,92);
+  const phone=W<620,mid=!phone&&W<900,rows=phone?[2,2,2,2,1,2,1,2]:mid?[2,2,2,3,3,2]:[4,5,5],head=phone?104:clamp(H*.125,68,92);
   const few=phone&&(H-head)/8<172;
   const low=phone?(few?118:172):180,rh=Math.max(low,(H-head-4)/rows.length),cw=W/(phone?3:Math.max(...rows));
   k=phone?Math.min(cw/140,(rh-(few?50:80))/132):Math.min(cw/(W<1000?185:165),(rh-(W>1000?94:78))/140);
@@ -513,12 +599,13 @@ function lay(){
   const w=Math.max(20,34*k);
   svg.innerHTML=`<rect x="-4000" y="-4000" width="9000" height="9000" fill="#eef1f5"/>`+bg+L(d,INK,w+4,`opacity=".12" transform="translate(0 ${6*k})"`)+L(d,'#7c7e7f',w,'id="road"')+L(d,NAVY,w,'id="done"')+L(d,PAPER,3*k,`stroke-dasharray="${12*k} ${14*k}"`)+
     pts.map(([x,y],i)=>`<g id="p${i}"><ellipse cx="${x}" cy="${y+38*k}" rx="${(i>13?34:66)*k}" ry="${15*k}" fill="${INK}" opacity=".14"/>${G(`translate(${x} ${y}) scale(${k})`,`<g class="pic">${STOPS[i].pic}</g>`)}</g>`).join('')+
-    `<g id="bumps"></g><rect id="haze" x="-4000" y="-4000" width="9000" height="9000" fill="#eef1f5"/><g id="car">${CAR}</g>`;
+    `<g id="wait" transform="translate(${(pts[0][0]+pts[1][0])/2} ${pts[0][1]}) scale(${k})">${waiting}</g><g id="bumps"></g><rect id="haze" x="-4000" y="-4000" width="9000" height="9000" fill="#eef1f5"/><g id="car"><g id="mate">${`<g id="left">${bag(3,-91,.22)}</g>`+`<g id="seat">${bird(-51,2,56)}</g>`}</g>${G('translate(47 -20) rotate(9) scale(.36)',guide)+CAR}</g><g id="fallen"></g>`;stopFlight();company();
   road=$('#road');done=$('#done');const len=road.getTotalLength();done.setAttribute('stroke-dasharray',len+' '+len);
   let j=0;at=p.map(([x,y])=>{let best=[1e9,0];for(let l=j;l<=len;l+=4){const q=road.getPointAtLength(l),e=Math.hypot(q.x-x,q.y-y);if(e<best[0])best=[e,l];if(e>best[0]+40&&best[0]<8)break}return j=best[1]});
-  if(lines){const m=[];way.forEach((i,n)=>m[i]=at[n]);humps=m.slice(14,18);at=m.map((l,i)=>l-(i>13?66:88)*k)}else{humps=CHECKPOINTS.map(c=>(at[c.after]+at[c.after+1])/2);at=[...at.map(l=>l-88*k),...BETWEEN.map((c,i)=>(humps[i]??(at[c.after]+at[c.after+1])/2)-66*k)]}bumps(w);
+  if(lines){const m=[];way.forEach((i,n)=>m[i]=at[n]);humps=m.slice(14,18);at=m.map((l,i)=>i>13?l+74*k:l-88*k)}else{humps=CHECKPOINTS.map(c=>(at[c.after]+at[c.after+1])/2);at=[...at.map(l=>l-88*k),...BETWEEN.map((c,i)=>(at[c.after]+at[c.after+1])/2+74*k)]}bumps(w);
   const rowOf=i=>rows[pts[i][2]],span=i=>lines?unit[pts[i][2]]*(i>13?.6:1):i>13?cw*(phone?.86:.62):mid&&(i===7||i===8)?W*.2:room(rowOf(i));btns.forEach((b,i)=>{const [x,y]=pts[i],top=y-62*k,pad=y+(phone?70:78)*k-top;b.style.cssText=`left:${x-span(i)/2+2}px;top:${top}px;width:${span(i)-4}px;padding-top:${pad}px`});
   cancelAnimationFrame(trip);car=at[here];park();
+  if(off||bumpy(here)&&shown===here)settle(here);
   if(shown!=null)look(true)}
 /* bring one stop close; its items drop under it, or beside it when the screen is very low */
 /* the order of the road: each checkpoint comes after its module */
@@ -529,22 +616,124 @@ const point=()=>arrows.forEach(({b,d,word})=>{const i=shown==null?null:to(d);b.h
 let front=null;
 function look(now){
   world.classList.toggle('now',!!now);
-  if(shown==null){world.style.transform='';return}
+  if(shown==null){world.style.transform='';document.body.classList.remove('beside');return}
   const i=shown,[x,y]=pts[i],info=!!STOPS[i].info,low=H<440&&W>560,size=low?Math.min(H*.6,230):info?clamp(H*.21,90,160):Math.min(H*.23,200),sx=low?W*.27:W/2,z=Math.min(size/128,(sx-8)/126)/k,sy=low?H*.56:56+62*k*z;
   world.style.transform=`translate(${sx-x*z}px,${sy+map.scrollTop-y*z}px) scale(${z})`;
   open.style.left=low?'48%':'0';open.style.top=(low?18:sy+86*k*z)+'px';
-  const under=W<900||low;document.body.classList.toggle('low-go',under);arrows.forEach(({b})=>b.style.top=under?'':sy-30+'px');
+  const under=W<900||low;document.body.classList.toggle('beside',low);document.body.classList.toggle('low-go',under);arrows.forEach(({b})=>b.style.top=under?'':sy-30+'px');
   if(front!=null&&front!==i&&$('#p'+front))$('#bumps').before($('#p'+front));front=i;$('#haze').after($('#p'+i))}
+/* THE SLIDES OF A CHECKPOINT: what to show, what will happen, when, how it counts */
+const GREEN='#3f9b63',RED='#c04829',CTO={skin:'#e6b68e',shade:'#c9946b',hair:'#33211d',hs:'curly',top:'#0a509e',collar:PAPER,mood:'smile',look:-7};
+const pop=(n,s)=>`<g class="pop" style="animation-delay:${n}s">${s}</g>`;
+/* Checkpoint 1: a pump that fails, someone who has the problem, and the table of data */
+const dataScreen=pop(.3,G('translate(-112 6) scale(1.15)',pump)+G('translate(-62 -52)',`<g class="beat">${C(0,0,19,RED)+R(-3,-11,6,13,PAPER,3)+C(0,8,3.4,PAPER)}</g>`))+
+  [0,1,2,3,4].map(y=>pop(.8+y*.22,[0,1,2,3].map(x=>R(2+x*41,-64+y*28,38,24,y?x===3?'#f8dfb4':'#e3ebf4':x===3?BUTTER:CORAL,4)+(y?R(9+x*41,-55+y*28,[22,16,24,18][(x+y)%4],6,x===3?'#b9771a':'#8fa6c2',3):R(9+x*41,-55,24,6,PAPER,3))).join(''))).join('');
+const bars=(x,y,l)=>l.map(([w,f],i)=>R(x,y+i*15,w,7,f,3.5)).join('');
+const picture=s=>`<svg class="scene" viewBox="-390 -178 780 346" aria-hidden="true"><clipPath id="bust"><rect x="-400" y="-178" width="800" height="322"/></clipPath>${s}</svg>`;
+const table=R(-390,142,780,16,'#c98a2f',8),sit=s=>`<g clip-path="url(#bust)">${s}</g>`;
+const student=(x,o)=>sit(person('s1',x,8,1.05,{...ERIC,look:9,mood:'smile',ph:'neck',...o}));
+const words=(x,y,s,n=26,f=INK)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${n}" font-weight="800" fill="${f}">${s}</text>`;
+const cto=(x,o)=>sit(person('s2',x,8,1.05,{...CTO,...o})+G(`translate(${x} 0)`,L('M-34 80L0 100L34 80',BUTTER,6)+R(-7,93,14,13,INK,3)+R(-46,101,92,44,INK,8)+R(-42,105,84,35,PAPER,5)+words(0,132,'CTO',29,CORAL)));
+const tick=(x,y,k=1)=>G(`translate(${x} ${y}) scale(${k})`,C(0,0,19,GREEN)+L('M-9 0L-2 8L10-7',PAPER,6));
+const bubble=(x,y,w,s,d)=>pop(d,P(`M${x-w/2+14} ${y}H${x+w/2-14}Q${x+w/2} ${y} ${x+w/2} ${y+14}V${y+44}Q${x+w/2} ${y+58} ${x+w/2-14} ${y+58}H${x+16}L${x} ${y+76}L${x-10} ${y+58}H${x-w/2+14}Q${x-w/2} ${y+58} ${x-w/2} ${y+44}V${y+14}Q${x-w/2} ${y} ${x-w/2+14} ${y}Z`,INK)+words(x,y+39,s,27,PAPER));
+/* 1: the problem and the data, in front of the CTO */
+const artData=R(-182,-172,364,232,INK,16)+R(-170,-160,340,208,PAPER,8)+R(-8,60,16,60,INK)+R(-70,116,140,12,INK,6)+G('translate(0 -52) scale(.95)',dataScreen)+student(-276)+cto(276)+table;
+/* 2: charts on the wall, and a magnifying glass that finds something */
+const frame=(x,y,s)=>G(`translate(${x} ${y})`,R(-88,-98,176,196,INK,10)+R(-79,-89,158,178,PAPER,4)+L('M-62-70V66H64','#8fa6c2',4)+s);
+const artCharts=frame(-90,-66,[30,62,104,82,44].map((h,i)=>`<g class="grow" style="animation-delay:${.3+i*.12}s">${R(-54+i*23,64-h,18,h,i===2?BUTTER:CORAL,3)}</g>`).join(''))+
+  frame(104,-14,pop(.9,L('M-56 14L-34-8L-14 6L6-16L22-30L36 38L58 30',CORAL,6))+pop(1.3,C(36,38,10,RED)))+
+  frame(298,-66,[[-46,44],[-34,24],[-22,38],[-10,10],[2,22],[12,-8],[24,4],[34,-28],[46,-14],[54,-44]].map(([x,y],i)=>pop(1.2+i*.07,C(x,y,6.5,i%3?TEAL:CORAL))).join('')+pop(2.1,L('M-54 50L60-48',BUTTER,5)))+
+  student(-286,{look:10,mood:'open'})+`<g class="lens">${L('M168 54L204 92',INK,16)+C(140,24,42,'#9fddf9','opacity=".28"')+L('M98 24a42 42 0 1 0 84 0a42 42 0 1 0-84 0',INK,9)}</g>`;
+/* 2: the table before and after, and the question of the CTO */
+const grid=(x,bad)=>[0,1,2,3,4].map(y=>[0,1,2,3].map(c=>{const b=bad&&[[1,2],[2,0],[3,3],[4,1]].some(([a,d])=>a===y&&d===c),e=b&&y%2;const s=R(x+c*46,-120+y*40,42,35,!y?bad?'#8c98a8':CORAL:b?e?PAPER:'#f6d5cb':'#e3ebf4',5)+(e?`<rect x="${x+c*46+2}" y="${-118+y*40}" width="38" height="31" rx="4" fill="none" stroke="${RED}" stroke-width="4" stroke-dasharray="7 6"/>`:b?L(`M${x+c*46+13} ${-111+y*40}l16 17m0-17l-16 17`,RED,5):R(x+c*46+9,-106+y*40,[24,18,22][(y+c)%3],7,y?'#8fa6c2':PAPER,3.5));return bad?s:pop(.9+y*.2,s)}).join('')).join('');
+const artClean=grid(-384,true)+pop(.5,L('M-178-22H-120M-140-44L-116-22L-140 0',BUTTER,13))+grid(-92,false)+tick(92,-122,1.15)+cto(276,{look:-9,mood:'open'})+bubble(262,-172,136,'Why?',1.9)+table;
+/* 3: the feedback of the midterm, one point after the other */
+const artFeedback=G('rotate(-3)',R(-128,-164,256,286,'#bccbdb',12)+R(-134,-170,256,286,PAPER,12)+R(-134,-170,256,56,BUTTER,12)+R(-134,-128,256,14,BUTTER)+words(-6,-132,'Midterm feedback',25)+[0,1,2].map(i=>R(-112,-92+i*66,40,40,'#e3ebf4',8)+R(-54,-86+i*66,[150,120,140][i],9,'#8fa6c2',4.5)+R(-54,-68+i*66,[96,136,82][i],9,'#c4d0df',4.5)+pop(.6+i*.6,tick(-92,-72+i*66,1.15))).join(''))+student(-280,{mood:'proud'})+cto(280)+table;
+/* 3: a race, the baseline and the first model */
+const racer=(f,g)=>P('M-34-26Q-28-52-8-52H18Q34-52 44-26Z',g)+P('M-26-28Q-20-45-6-45H2V-28ZM10-45H17Q28-45 35-28H10Z',INK,'opacity=".55"')+P('M-66-28H52Q70-26 70-10V6H-66Z',f)+C(-38,6,15,INK)+C(38,6,15,INK)+C(-38,6,6,PAPER)+C(38,6,6,PAPER);
+const lane=y=>R(-390,y,780,84,'#5b6472')+L(`M-380 ${y+42}H380`,PAPER,4,'stroke-dasharray="26 22" opacity=".6"');
+const artRace=lane(-112)+lane(62)+[-112,62].map(y=>[0,1,2].map(c=>[0,1,2,3,4,5].map(k=>R(292+c*14,y+k*14,14,14,(c+k)%2?PAPER:INK)).join('')).join('')).join('')+
+  `<g class="run" style="--far:-330px">${G('translate(20 -62)',racer('#a9b4c2','#cfd8e2'))}</g><g class="run" style="--far:-520px">${G('translate(196 112)',racer(BUTTER,PAPER))}</g>`+words(-306,-134,'Baseline',34)+words(-286,40,'Your model',34);
+/* 4: results with a shield, and the question of the CTO */
+const artTrust=R(-140,-140,250,262,'#bccbdb',12)+R(-146,-146,250,262,PAPER,12)+R(-124,-124,120,14,INK,7)+[[44,'#a9b4c2'],[78,'#8fa6c2'],[126,CORAL]].map(([h,f],i)=>`<g class="grow" style="animation-delay:${.3+i*.2}s">${R(-118+i*56,90-h,42,h,f,5)}</g>`).join('')+L('M-126 94H40','#8fa6c2',5)+
+  pop(1.3,G('translate(84 34) scale(1.05)',P('M0-76Q32-54 64-54V2Q60 52 0 78Q-60 52-64 2V-54Q-32-54 0-76Z',INK)+P('M0-62Q28-43 53-43V2Q50 42 0 65Q-50 42-53 2V-43Q-28-43 0-62Z',GREEN)+L('M-26 2L-6 23L28-20',PAPER,14)))+student(-280)+cto(280,{mood:'open'})+bubble(266,-176,196,'Are you sure?',2)+table;
+/* 4: someone who uses the solution */
+const HAT=P('M-52-28C-54-96 54-96 52-28Z',BUTTER)+R(-9,-82,18,54,'#c98a2f',8)+R(-62,-34,124,13,'#c98a2f',6.5);
+const artUser=G('translate(-262 66) scale(1.9)',pump)+pop(2,tick(-210,-52,1.5))+L('M-130-60Q-96-92-62-74',CORAL,7,'stroke-dasharray="3 15"')+
+  R(-54,-168,142,300,INK,22)+R(-43,-152,120,268,PAPER,10)+pop(.6,R(-33,-138,100,74,'#fbe9c9',10)+C(17,-114,17,RED)+R(14,-124,6,13,PAPER,3)+C(17,-105,3.4,PAPER)+R(-11,-86,56,8,'#b9771a',4))+pop(1.1,bars(-29,-46,[[92,'#8fa6c2'],[70,'#c4d0df'],[84,'#c4d0df']]))+pop(1.5,R(-33,16,100,38,GREEN,19)+L('M4 35L13 44L30 26',PAPER,7))+
+  sit(person('s4',262,8,1.05,{skin:'#5f3b2a',shade:'#47291d',hair:'#17110f',hs:'bun',top:TEAL,collar:PAPER,mood:'smile',look:-9})+G('translate(262 8) scale(1.05)',HAT))+table;
+const laptop=s=>R(-78,-62,156,104,INK,10)+R(-69,-53,138,86,PAPER,4)+s+P('M-96 42H96L88 56Q86 60 80 60H-80Q-86 60-88 56Z','#8c98a8');
+const DO=[['Show it','Open your notebook and run it.',laptop(bars(-58,-42,[[52,CORAL],[78,'#8fa6c2'],[40,'#8fa6c2'],[66,'#8fa6c2'],[30,BUTTER]])+`<g class="beat">${C(38,8,19,GREEN)+P('M32-3L47 8L32 19Z',PAPER)}</g>`)],
+  ['Explain it','Say it in your own words.',`<clipPath id="bust3"><rect x="-110" y="-80" width="220" height="140"/></clipPath><g clip-path="url(#bust3)">${person('s3',-48,-16,.56,{...ERIC,look:8,mood:'open',ph:'neck'})}</g>`+pop(1.1,P('M8-66H86Q96-66 96-56V-8Q96 2 86 2H34L14 18L18 2H8Q-2 2-2-8V-56Q-2-66 8-66Z',CORAL)+bars(12,-52,[[46,PAPER],[66,'#9fddf9'],[34,PAPER]]))],
+  ['Change it live','Something new, without GenAI.',laptop(bars(-58,-42,[[52,CORAL],[78,'#8fa6c2']])+`<g class="old">${R(-58,-12,58,7,'#8fa6c2',3.5)}</g><g class="new">${R(-62,-17,124,17,'#fbe9c9',4)+R(-58,-12,92,7,BUTTER,3.5)}</g>`+bars(-58,3,[[66,'#8fa6c2'],[40,'#8fa6c2']])+`<g class="pen">${P('M0 0L6-16L42-52L52-42L16-6Z',BUTTER)+P('M0 0L6-16L16-6Z','#f3d9b5')+P('M36-46L42-52L52-42L46-36Z',RED)}</g>`)]];
+const day=(s,where,how,n)=>{const [w,d]=s.split(', '),[m,x]=d.split(' ');return `<div class="day" style="animation-delay:${.25+n*.35}s"><div class="page"><i>${m}</i><b>${x}</b><u>${w}</u></div><h3>${where}</h3><p>${how}</p></div>`};
+/* the email to schedule the time, already started for the student */
+const EMAIL=['ea37','rice.edu'].join('@');
+const mail=c=>{const n=CHECKPOINTS.indexOf(c)+1,q=encodeURIComponent;return `<p class="mail"><b>No time scheduled yet?</b><a class="item" target="_top" href="mailto:${EMAIL}?subject=${q(`RCEL 506: schedule my time for Checkpoint ${n}`)}&body=${q(`Hello Professor,\r\n\r\nI would like to schedule my time for Checkpoint ${n}: ${c.name}.\r\n\r\nIn person (${c.inPerson}) or online (${c.online}): \r\nTimes that work for me: \r\nMy name: \r\n\r\nThank you.`)}">Email your professor</a>${c.rules?'':'<button type="button" class="item ghost" id="rules">See the rules</button>'}</p>`};
+const SHOW=([h,art,...p])=>`<h2>${h}</h2>${picture(art())}<div class="points">${p.map(([a,b])=>`<p><strong>${a}</strong>${b}</p>`).join('')}</div>`;
+const THREE=()=>`<h2>You’ll do three things</h2><div class="trio">${DO.map(([a,b,s],n)=>`<div style="animation-delay:${.2+n*.4}s"><svg viewBox="-104 -72 208 136" aria-hidden="true">${s}</svg><p><strong>${a}</strong>${b}</p></div>`).join('')}</div>`;
+const DATE=c=>`<h2>Save the date</h2>${c.recover?'':'<p>This is the last checkpoint, so there’s no recovery this time.</p>'}<div class="days">${day(c.inPerson,'In person','At the ION, outside class time',0)}${day(c.online,'Online',c.rules?'Book your slot. If you don’t, it counts as missed.':'Book your slot',1)}</div>${mail(c)}`;
+const COUNTS=c=>`<h2>${c.rules?'How it counts':c.recover?'Same rules as before':'One rule is different'}</h2>${c.rules?'':'<p>Show it, explain it, and change it live without GenAI.</p>'}<div class="light">${[[GREEN,'Approved: 2.5%','You get full credit.'],c.recover?[BUTTER,'Sent back: 0 that day',`You can recover up to half ${c.recover}: ask for it, and make a new live change without GenAI.`]:['#2d2d5c','No second chance','This is the last checkpoint. If it isn’t approved, you get 0 and you can’t recover it.'],[RED,'Missed: 0','No recovery. Two missed checkpoints are an F for the course.']].map(([f,a,s],n)=>`<i style="--on:${f};animation-delay:${.4+n*.7}s"></i><p style="animation-delay:${.4+n*.7}s"><strong>${a}</strong>${s}</p>`).join('')}</div>`;
+/* Checkpoint 1 explains the rules; the others only have a button to see them again */
+const slidesOf=c=>[...c.scenes.map(s=>()=>SHOW(s)),...(c.rules?[THREE,DATE,COUNTS]:[DATE])];
+let slide=null,again=false;
+function flip(n,rules){const c=STOPS[shown].info,deck=$('#deck'),S=slidesOf(c),last=S.length-1;
+  if(n<0)return closeDeck(true);if(n>last){const j=to(1);closeDeck();return show(j)}
+  slide=n;again=!!rules;deck.hidden=false;document.body.classList.add('deck');$('#slide').innerHTML=(again?COUNTS:S[n])(c);$('#slide').scrollTop=0;
+  $('#dots').innerHTML=S.map((_,j)=>`<button type="button" aria-label="Slide ${j+1} of ${S.length}"${j===n?' aria-current="true"':''}></button>`).join('');$$('#dots button').forEach((b,j)=>b.onclick=()=>flip(j));
+  if($('#rules'))$('#rules').onclick=()=>flip(n,true);
+  $('#fwd span').textContent=n===last?title(to(1)).replace(' presentation',''):'Next';const h=$('#slide h2');h.tabIndex=-1;h.focus({preventScroll:true})}
+const turn=d=>flip(again&&d<0?slide:slide+d);
+function closeDeck(stay){if(slide==null)return;slide=null;again=false;$('#deck').hidden=true;document.body.classList.remove('deck');if(stay)$('#slides')?.focus({preventScroll:true})}
+$('#bwd').onclick=()=>turn(-1);$('#fwd').onclick=()=>turn(1);
+{let x=null,y=0;const d=$('#deck');d.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+  d.addEventListener('touchend',e=>{if(x==null)return;const a=e.changedTouches[0].clientX-x,b=e.changedTouches[0].clientY-y;x=null;if(Math.abs(a)>60&&Math.abs(a)>2*Math.abs(b))turn(a<0?1:-1)})}
+/* AT THE CHECKPOINTS, THE MIDTERM AND THE FINAL, OWLET falls from the car, because students can't use him there. When they leave, he jumps back in. */
+const bumpy=i=>i>12, spot=i=>i===13?null:at[i]-74*k;
+const seat=()=>{const p=road.getPointAtLength(car),q=.62*k;return [p.x-51*q*dir,p.y-15*k-20*q]};
+const ground=i=>{const l=spot(i)??at[i],way=Math.sign(road.getPointAtLength(l+4).x-road.getPointAtLength(l-4).x)||1;return [pts[i][0]+(i===13?82:-82)*k*way,pts[i][1]+6*k,way]};
+const stopFlight=()=>{flight++;if(!scene){$('#fly')?.remove();flying=false}};
+function fly(from,to,ms,high,turns,s0,s1,then){
+  stopFlight();const me=flight,end=()=>{stopFlight();then()};if(calm.matches)return end();
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id='fly';g.innerHTML=bird(0,40,82);svg.append(g);flying=true;company();
+  const t0=performance.now(),go=t=>{if(me!==flight)return;const u=clamp((t-t0)/ms),e=u<.8?u/.8:1,b=u<.8?0:Math.sin((u-.8)/.2*Math.PI)*9*k,a=from(),s=k*(s0+(s1-s0)*e);
+    const up=4*e*(1-e)*high*k+b,x=a[0]+(to[0]-a[0])*e,y=a[1]+(to[1]-a[1])*e-up;
+    g.setAttribute('transform',`translate(${x} ${y}) scale(${s}) rotate(${turns*360*e})`);u<1?requestAnimationFrame(go):end()};go(t0)}
+/* dizzy: spirals in his glasses and stars around his head */
+const curl=(x,y,s)=>{let d='M0 0';for(let a=.4;a<15;a+=.4)d+=`L${(Math.cos(a)*a*.46).toFixed(2)} ${(Math.sin(a)*a*.46).toFixed(2)}`;return G(`translate(${x} ${y})`,C(0,0,7.9,'#fffaf0')+`<g class="curl" style="animation-direction:${s>0?'normal':'reverse'}">${C(0,0,7.9,'none')+L(d,INK,1.5)}</g>`)};
+const star=(n,f,s)=>{const a=n/5*2*Math.PI;let d='';for(let j=0;j<10;j++){const q=j*Math.PI/5-Math.PI/2,m=(j%2?.45:1)*s;d+=(j?'L':'M')+(Math.cos(q)*m).toFixed(2)+' '+(Math.sin(q)*m).toFixed(2)}
+  return `<g class="orbit" style="animation-delay:${-n*.44}s;transform:translate(${(Math.cos(a)*25).toFixed(1)}px,${(Math.sin(a)*6).toFixed(1)}px)">${P(d+'Z',f,`stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"`)}</g>`};
+const dizzy=w=>G(`rotate(${13*w} 0 38)`,`<g class="sway">${bird(0,40,82)+curl(-10.2,-14.4,1)+curl(7.2,-14.8,-1)}</g>`)+G(`translate(${19*w} -45)`,[0,1,2,3,4].map(n=>star(n,n%2?PAPER:BUTTER,n%2?5.5:7.5)).join(''));
+const luck=w=>`<g class="hop">${bird(0,40,82)}</g><text class="luck" x="${12*w}" y="-54" text-anchor="middle" font-size="16" font-weight="800" fill="${NAVY}">Good luck!</text>`;
+/* Eric closes the journey: he throws OWLET the suitcase that he forgot, and the last words are for the student */
+function toss(i){const me=flight,[gx,gy,way]=ground(i),p=road.getPointAtLength(car),a=[p.x+3*.62*k*dir,p.y-15*k-91*.62*k],b=[gx+36*k*way,gy+24*k],g=document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.id='toss';g.innerHTML=bag(0,0,1);
+  const at=u=>{const s=k*(.137+.133*u),up=4*u*(1-u)*46*k;g.setAttribute('transform',`translate(${a[0]+(b[0]-a[0])*u} ${a[1]+(b[1]-a[1])*u-up}) rotate(${360*way*u}) scale(${s})`)};
+  const start=()=>{if(me!==flight||!off)return;$('#left').style.display='none';$('#fallen').append(g);const say=()=>{const w=$('.words');if(!w)return;w.classList.add('on');$('#items').scrollTo({top:w.offsetTop+w.offsetHeight-$('#items').offsetTop-$('#items').clientHeight+8,behavior:calm.matches?'auto':'smooth'})};if(calm.matches)return at(1),say();
+    const t0=performance.now(),go=t=>{if(me!==flight||!off)return;const u=clamp((t-t0)/1000);at(u);u<1?requestAnimationFrame(go):setTimeout(()=>{if(me===flight&&off)say()},350)};go(t0)};
+  calm.matches?start():setTimeout(start,2900)}
+const eric=(x,y,w)=>G(`translate(${x-99*w*k} ${y-37*k}) scale(${k})`,['Your suitcase!'].map(s=>`<text class="eric0" text-anchor="middle" font-size="13" font-weight="800" fill="${NAVY}">${s}</text>`).join(''));
+function settle(i){off=true;const [x,y]=ground(i);$('#fallen').innerHTML=G(`translate(${x} ${y}) scale(${k*.86})`,`<ellipse cx="0" cy="38" rx="34" ry="8" fill="${INK}" opacity=".16"/>`+(i===13?luck:dizzy)(x<pts[i][0]===(i===13)?-1:1));if(i===13)$('#fallen').innerHTML+=eric(...pts[i].slice(0,2),ground(i)[2]);$('#left').classList.toggle('forgot',i===13);if(i===13)toss(i);company()}
+function tumble(i){if(off||flying||!riding)return;const g=ground(i),a=seat();fly(()=>a,g,i===13?950:1150,i===13?44:64,i===13?0:-g[2],.58,.86,()=>shown===i?settle(i):(off=false,company()))}
+function rejoin(then){const [x,y]=ground(here),b=seat();off=false;company();fly(()=>[x,y],b,850,96,0,.86,.58,()=>{company();then&&then()})}
 function drive(i){
-  const a=car,b=at[i],t0=performance.now(),ms=calm.matches?0:Math.min(1500,500+Math.abs(b-a)*.6);here=i;
-  if(Math.abs(b-a)<1)return;
+  const a=car,b=at[i],t0=performance.now(),ms=calm.matches?0:bumpy(i)?1500:Math.min(1500,500+Math.abs(b-a)*.6),bump=bumpy(i)?spot(i):null;here=i;
+  if(Math.abs(b-a)<1){if(bumpy(i))tumble(i);return}
   cancelAnimationFrame(trip);const go=t=>{const u=ms?clamp((t-t0)/ms):1,l=a+(b-a)*u*u*(3-2*u);
     const f=road.getPointAtLength(Math.min(l+3,road.getTotalLength())).x-road.getPointAtLength(Math.max(0,l-3)).x;if(Math.abs(f)>.3&&u<.97)dir=Math.sign(f*(b-a));
-    if(u===1){const e=road.getPointAtLength(l+4).x-road.getPointAtLength(l).x;dir=e<0?-1:1}car=l;park();if(u<1)trip=requestAnimationFrame(go)};go(t0)}
-function show(i){
+    if(u===1){const e=road.getPointAtLength(l+4).x-road.getPointAtLength(l).x;dir=e<0?-1:1}car=l;park();if(bumpy(i)&&(u===1||bump!=null&&(a-bump)*(l-bump)<=0))tumble(i);if(u<1)trip=requestAnimationFrame(go)};go(t0)}
+function show(i,after){
+  closeDeck();
+  if(scene)return;
+  /* he jumps back in first, and then the car goes on; a second click doesn't wait */
+  if(off&&!after&&!calm.matches)return rejoin(()=>show(i,true));
+  if(off||flying){off=false;stopFlight()}
+  if(i===1&&!after&&here===0&&!calm.matches)return btns[0].classList.remove('start'),pickup();
+  if(i)join();else riding=false;company();
   btns[0].classList.remove('start');shown=i;map.classList.add('held');;
-  const s=STOPS[i],list=ITEMS[i===13?'final':i]||[];$('#name').textContent=title(i);$('#about').innerHTML=s.info?s.info.name:s.place&&!s.short?s.place.replace('&','&amp;')+(s.topic?` <small>(${s.topic})</small>`:''):'';$('#about').hidden=!s.info&&(!s.place||!!s.short);document.body.classList.toggle('read',!!s.info);$('#info').hidden=!s.info;$('#info').innerHTML=s.info?expected(s.info):'';$('#info').scrollTop=0;$('#items').hidden=!!s.info;
-  const ul=$('#items');ul.innerHTML='';
+  const s=STOPS[i],list=ITEMS[i===13?'final':i]||[];$('#name').textContent=title(i);$('#about').innerHTML=s.info?s.info.name:s.place&&!s.short?s.place.replace('&','&amp;')+(s.topic?` <small>(${s.topic})</small>`:''):'';$('#about').hidden=!s.info&&(!s.place||!!s.short);document.body.classList.toggle('read',!!s.info);$('#info').hidden=!s.info;$('#info').innerHTML=s.info?expected(s.info):'';$('#info').scrollTop=0;if($('#slides'))$('#slides').onclick=()=>flip(0);$('#items').hidden=!!s.info;
+  const ul=$('#items');ul.innerHTML=i===13?`<li class="wide">${note('final')}</li>`:'';
+  if(i===13)$('.words svg').innerHTML=P(HEAD,ERIC.skin)+HAIR.short[1](ERIC.hair)+face({mood:'smile',look:0})+PHONES.on[1]();
   let shut=null;
   list.forEach(([name,what,how],n)=>{const li=document.createElement('li');li.style.animationDelay=.45+n*.09+'s';ul.append(li);
     const go=(text,url)=>{const a=document.createElement('a');a.textContent=text;a.href=url;a.target='_top';return a};
@@ -563,16 +752,39 @@ function show(i){
   ul.scrollTop=0;ul.classList.remove('one','still');
   if(!list.length)ul.innerHTML='<li class="none" style="animation-delay:.55s">Nothing here yet</li>';
   open.hidden=back.hidden=false;look();point();drive(i);$('#name').focus({preventScroll:true})}
-function leave(){if(shown==null)return;const i=shown;
+function pickup(){
+  const me=scene={},x=(pts[0][0]+pts[1][0])/2,y=pts[0][1],z=Math.min(W*.94/250,H*.42/128,2.6)/k,wait=ms=>new Promise(f=>setTimeout(f,ms));
+  const run=(ms,f)=>new Promise(end=>{const t0=performance.now(),go=t=>{if(scene!==me)return;const u=clamp((t-t0)/ms);f(u);u<1?requestAnimationFrame(go):end()};requestAnimationFrame(go)});
+  cancelAnimationFrame(trip);car=at[0];dir=1;riding=false;company();park();map.classList.add('held');document.body.classList.add('scene');
+  world.style.transform=`translate(${W/2-(x-38*k)*z}px,${H*.52+map.scrollTop-y*z}px) scale(${z})`;
+  $('#cap').style.top=H*.52+84*k*z+'px';
+  const from=car,to=(at[0]+at[1])/2+88*k-78*k,ease=u=>u*u*(3-2*u);
+  (async()=>{
+    await wait(500);await run(900,u=>{car=from+(to-from)*ease(u);park()});if(scene!==me)return;await wait(250);if(scene!==me)return;
+    const p=road.getPointAtLength(car),q=.62*k,b=[p.x-51*q,p.y-15*k-20*q],g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id='fly';g.innerHTML=waiting;svg.append(g);flying=true;company();
+    /* a small jump on the spot, then the big one */
+    await run(1300,u=>{const e=ease(clamp((u-.28)/.72)),up=u<.28?Math.sin(u/.28*Math.PI)*14*k:Math.sin(e*Math.PI)*70*k;
+      g.setAttribute('transform',`translate(${x+(b[0]-x)*e} ${y+(b[1]-y)*e-up}) rotate(${-Math.sin(e*Math.PI)*16}) scale(${k*(1-e*.42)})`)});
+    if(scene!==me)return;g.remove();flying=false;join();company();
+    await run(550,u=>{const m=Math.abs(Math.sin(u*Math.PI*3))*(1-u)*7*k;$('#car').setAttribute('transform',`translate(${p.x} ${p.y-15*k+m*.6}) scale(${q} ${q*(1-m/(k*60))})`)});
+    if(scene!==me)return;park();await wait(700);if(scene===me)go()})()}
+/* the car continues to Module 1; a click or Escape skips the scene */
+function go(){scene=null;$('#fly')?.remove();flying=false;document.body.classList.remove('scene');show(1,true)}
+/* the two buttons that stay on every stop */
+[['#guide',SYLLABUS_LINK,'The syllabus is coming soon'],['#owlet',OWLET_LINK,'OWLET is coming soon']].forEach(([q,url,soon])=>{const b=$(q);let off;
+  b.onclick=()=>{if(url){window.open(url,'_top');return}
+    const s=$('#soon');s.textContent=soon;s.classList.add('on');clearTimeout(off);off=setTimeout(()=>s.classList.remove('on'),3000)}});
+$('#guide svg').innerHTML=guide;$('#owlet svg').innerHTML=bird(0,40,82);
+function leave(){closeDeck();if(scene)return go();if(shown==null)return;const i=shown;
   /* on a phone, come back to the part of the map where Eric is */
-  map.scrollTop=pts[i][1]-H/2;look(true);void world.offsetWidth;shown=null;point();open.hidden=back.hidden=true;map.classList.remove('held');;look();btns[i].focus({preventScroll:true})}
-back.onclick=leave;map.onclick=e=>{if(shown!=null&&!e.target.closest('.stop'))leave()};
+  map.scrollTop=pts[i][1]-H/2;look(true);void world.offsetWidth;shown=null;point();open.hidden=back.hidden=true;map.classList.remove('held');;look();if(off)rejoin();else if(flying)stopFlight(),company();btns[i].focus({preventScroll:true})}
+back.onclick=leave;map.onclick=e=>{if((scene||shown!=null)&&!e.target.closest('.stop'))leave()};
 /* a story, with the way back always on top */
 function read(name,url){const f=document.createElement('iframe');f.title=name;f.src=url;f.allowFullscreen=true;story.append(f);story.hidden=false;$('main').inert=true;f.focus()}
 function shut(){$('iframe',story)?.remove();story.hidden=true;$('main').inert=false;leave()}
 $('.back',story).onclick=shut;
-addEventListener('keydown',e=>{if(e.key==='Escape')story.hidden?leave():shut()});
-addEventListener('resize',lay);lay();
+addEventListener('keydown',e=>{if(slide!=null&&(e.key==='ArrowRight'||e.key==='ArrowLeft'))return turn(e.key==='ArrowRight'?1:-1);if(e.key==='Escape')story.hidden?leave():shut()});
+addEventListener('resize',()=>{lay();if(scene)go()});lay();
 }
 </script>
 </body>
