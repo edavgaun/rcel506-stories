@@ -504,8 +504,8 @@ function lay(){
   const room=n=>n<3?cw*(phone?1.6:mid?1.4:1):cw;pts=[];rows.forEach((n,r)=>{for(let c=0;c<n;c++){const j=r%2?n-1-c:c;pts.push([W/2+(j-(n-1)/2)*room(n),head+r*rh+62*k+(phone?2:6),r])}});
   /* on a laptop, every stop has its own place in the row (14-17 checkpoints, 18 midterm) */
   const lines=phone||mid?null:[[0,1,2,14,3,4],[15,5,6,18,7,8],[9,16,10,11,12,17,13]],way=lines?lines.flat():pts.map((_,i)=>i);let unit=[];
-  if(lines){pts=[];lines.forEach((l,s)=>{let u=0;const us=l.map((i,n)=>n?u+=i>13||l[n-1]>13?.8:1:0);unit[s]=W*.8/u;l.forEach((i,n)=>{const f=us[n]/u;pts[i]=[W*(.1+.8*(s%2?1-f:f)),head+s*rh+62*k+6,s]})})}
-  else BETWEEN.forEach(c=>{const [a,y,s]=pts[c.after],[b]=pts[c.after+1];pts.push([(a+b)/2,y,s])});
+  if(lines){pts=[];lines.forEach((l,s)=>{let u=0;const us=l.map((i,n)=>n?u+=s===1?[0,.8,.9,1.05,1.05,.8][n]:i>13||l[n-1]>13?.8:1:0);unit[s]=W*.8/u*(s===1?.8:1);l.forEach((i,n)=>{const f=us[n]/u;pts[i]=[W*(.1+.8*(s%2?1-f:f)),head+s*rh+62*k+6,s]})})}
+  else{if(mid)pts[7][0]=W*.37;BETWEEN.forEach(c=>{const [a,y,s]=pts[c.after],[b]=pts[c.after+1];pts.push([(a+b)/2,y,s])})}
   const p=way.map(i=>pts[i]).map(([x,y,r])=>[x,y+(phone?46:52)*k,r]);let d=`M-900 ${p[0][1]+30*k}L-60 ${p[0][1]+12*k}Q${p[0][0]*.45} ${p[0][1]+14*k} ${p[0][0]} ${p[0][1]}`;
   for(let i=1;i<p.length;i++){const [a,b,r]=p[i-1],[x,y,s]=p[i];if(r===s){const m=(a+x)/2,w=(i%2?7:-7)*k;d+=`C${m} ${b+w} ${m} ${y+w} ${x} ${y}`}
     else{const right=Math.abs(a-W/2)<2?x>W/2:a>W/2,e=right?Math.max(a,x)+cw*.62:Math.min(a,x)-cw*.62;d+=`C${e} ${b} ${e} ${y} ${x} ${y}`}}
@@ -517,7 +517,7 @@ function lay(){
   road=$('#road');done=$('#done');const len=road.getTotalLength();done.setAttribute('stroke-dasharray',len+' '+len);
   let j=0;at=p.map(([x,y])=>{let best=[1e9,0];for(let l=j;l<=len;l+=4){const q=road.getPointAtLength(l),e=Math.hypot(q.x-x,q.y-y);if(e<best[0])best=[e,l];if(e>best[0]+40&&best[0]<8)break}return j=best[1]});
   if(lines){const m=[];way.forEach((i,n)=>m[i]=at[n]);humps=m.slice(14,18);at=m.map((l,i)=>l-(i>13?66:88)*k)}else{humps=CHECKPOINTS.map(c=>(at[c.after]+at[c.after+1])/2);at=[...at.map(l=>l-88*k),...BETWEEN.map((c,i)=>(humps[i]??(at[c.after]+at[c.after+1])/2)-66*k)]}bumps(w);
-  const rowOf=i=>rows[pts[i][2]],span=i=>lines?unit[pts[i][2]]*(i>13?.6:1):i>13?cw*(phone?.86:.62):room(rowOf(i));btns.forEach((b,i)=>{const [x,y]=pts[i],top=y-62*k,pad=y+(phone?70:78)*k-top;b.style.cssText=`left:${x-span(i)/2+2}px;top:${top}px;width:${span(i)-4}px;padding-top:${pad}px`});
+  const rowOf=i=>rows[pts[i][2]],span=i=>lines?unit[pts[i][2]]*(i>13?.6:1):i>13?cw*(phone?.86:.62):mid&&(i===7||i===8)?W*.2:room(rowOf(i));btns.forEach((b,i)=>{const [x,y]=pts[i],top=y-62*k,pad=y+(phone?70:78)*k-top;b.style.cssText=`left:${x-span(i)/2+2}px;top:${top}px;width:${span(i)-4}px;padding-top:${pad}px`});
   cancelAnimationFrame(trip);car=at[here];park();
   if(shown!=null)look(true)}
 /* bring one stop close; its items drop under it, or beside it when the screen is very low */
