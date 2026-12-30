@@ -128,6 +128,23 @@ mark{background:var(--gold);color:var(--ink);font-weight:800;white-space:nowrap;
 @media(max-width:1039px){#kit{right:8px;top:8px;gap:6px}#kit button{flex-direction:column;justify-content:center;gap:1px;width:58px;height:56px;padding:0;font-size:12.5px;border-width:2px;border-radius:16px}#kit svg{width:32px;height:32px}h1{padding-inline:200px}}
 @media(max-width:619px){h1{padding:8px 8px 0 14px;text-align:left;display:block}h1::before{content:"";float:right;width:162px;height:58px}h1 small{display:block;margin-top:4px}#kit{gap:4px;right:6px}#kit button{width:52px;font-size:11.5px}}
 .beside #kit{right:auto;left:200px}
+/* the sign that hangs from the top of the map: all the announcements */
+.board{position:absolute;left:12px;top:-2px;padding-top:13px;color:#fff;text-decoration:none;font-size:15px;line-height:1.1;font-weight:700;text-align:center;transform-origin:50% 0;animation:hang 1.9s .5s backwards ease-out}
+#news{transition:opacity .3s}
+.board::before{content:"";position:absolute;left:22%;right:22%;top:0;height:16px;border:solid var(--ink);border-width:0 3px}
+.board span{display:block;position:relative;padding:5px 11px 6px;background:var(--rich);border-radius:11px;box-shadow:inset 0 0 0 2px var(--rich),inset 0 0 0 4px #fff,0 3px 0 var(--ink)}.board i{font-style:normal;display:block;white-space:nowrap}.board svg{position:static!important;display:inline-block!important;width:.8em!important;height:.8em!important;margin-left:.3em;vertical-align:-.03em}
+.board:hover span{background:var(--ink);box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 4px #fff,0 3px 0 var(--ink)}.held #news{opacity:0;visibility:hidden}.scene #news{visibility:hidden}
+@keyframes hang{0%{transform:translateY(-110%) rotate(0)}30%{transform:rotate(7deg)}50%{transform:rotate(-5deg)}68%{transform:rotate(3deg)}85%{transform:rotate(-1.5deg)}100%{transform:none}}@keyframes board{from{transform:scale(0)}60%{transform:scale(1.06)}to{transform:none}}
+@media(min-width:1300px){.board{font-size:18px}#news{left:18px}.board span{padding:8px 18px 9px}}
+@media(max-width:1039px) and (min-width:620px){.board{font-size:14px;padding-top:7px}#news{left:8px}.board span{padding:4px 9px 5px}}
+@media(max-width:619px){.board{padding:0;font-size:16px;animation-name:board;animation-duration:.6s;transform-origin:50% 50%}#news{top:92px;left:0;right:0;width:max-content;max-width:290px;margin:auto}.board::before{display:none}.board span{padding:7px 18px 8px}.board i{display:inline}}@media(max-width:340px){#news{top:106px}}
+/* the module's own announcement: a sign on a stick, like OWLET's 2+2=5, that comes up from below, under the buttons */
+#memo{flex:none;position:relative;margin-top:clamp(6px,4vh,42px);color:#fff;text-decoration:none;font-weight:800;font-size:clamp(17px,2vw,25px);line-height:1.15;rotate:-2deg;animation:upward 1s .9s backwards cubic-bezier(.2,.9,.3,1.15)}
+#memo::before{content:"";position:absolute;left:50%;top:60%;width:12px;height:100vh;margin-left:-6px;background:#8a5a3a;border-radius:3px;rotate:2deg;transform-origin:50% 0}
+#memo span{display:block;position:relative;padding:.6em 1.15em .65em;background:var(--deep);border-radius:9px}#memo i{font-style:normal;display:block;white-space:nowrap}#memo svg{width:.8em;height:.8em;margin-left:.35em;vertical-align:-.03em}
+#memo:hover span{background:var(--rich)}@keyframes upward{from{transform:translateY(100vh)}}
+@media(max-width:899px){#items.one~#memo,#items.one #memo{display:none}}.beside #memo.tight{font-size:13px}#items #memo{order:4;margin:2px auto 0}#info #memo{grid-column:1/-1;justify-self:center}:is(#items,#info) #memo::before{display:none}#memo.tight{margin-top:4px;font-size:14px;rotate:none}#memo.tight span{padding:.35em .7em .4em;border-radius:7px}#memo.tight i{display:inline}#items:has(~#memo.tight){padding-bottom:4px;row-gap:9px}#info:has(~#memo.tight){margin-top:8px;padding-bottom:4px}@media(max-width:619px){#items{padding-bottom:12px}#memo span{padding:.45em 1em .5em}}
+@media(max-height:600px){#memo{margin-top:2px;font-size:16px}#items{padding-bottom:8px}#memo span{padding:.35em .9em .4em}}
 /* a story opens on top of the map */
 #story{position:fixed;inset:0;z-index:5;background:var(--ink);display:flex;flex-direction:column}
 #story div{flex:none;padding:4px 8px}#story .back{background:#fff;color:var(--ink)}#story .back:hover{background:var(--sky)}
@@ -141,13 +158,13 @@ mark{background:var(--gold);color:var(--ink);font-weight:800;white-space:nowrap;
 </head>
 <body>
 <main>
-<div id="map"><div id="world" class="now"><svg aria-hidden="true"></svg><h1><span><span class="mouse">Click</span><span class="touch">Tap</span> on any stop to see what’s inside</span><small>Modules, checkpoints, the midterm and the final presentation</small></h1></div></div>
+<div id="map"><div id="world" class="now"><svg aria-hidden="true"></svg><h1><span><span class="mouse">Click</span><span class="touch">Tap</span> on any stop to see what’s inside</span><small>Modules, checkpoints, the midterm and the final presentation</small></h1><a class="board" id="news" target="_top"><span><i>Don’t forget to</i> <i>check all the</i> <i>announcements!<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span></a></div></div>
 <button class="back" id="back" type="button" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back to the map</span><span class="short">Map</span></button>
 <button class="back go" id="prev" type="button" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M16 9H3M8 3L2 9l6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></button>
 <button class="back go" id="next" type="button" hidden><span></span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div id="kit"><button type="button" id="owlet" hidden><svg viewBox="-42 -44 84 88" aria-hidden="true"></svg>OWLET</button><button type="button" id="zoom" aria-label="Live class on Zoom"><svg viewBox="0 0 40 40" aria-hidden="true"></svg>Zoom</button><button type="button" id="guide"><svg viewBox="-42 -44 84 88" aria-hidden="true"></svg>Syllabus</button><p id="soon" role="status"></p></div>
 <p id="cap"><strong>OWLET joins the team!</strong> Don’t forget to check his work.</p>
-<section id="open" aria-labelledby="name" hidden><h2 id="name" tabindex="-1"></h2><p id="about"></p><ul id="items"></ul><div id="info" hidden></div></section>
+<section id="open" aria-labelledby="name" hidden><h2 id="name" tabindex="-1"></h2><p id="about"></p><ul id="items"></ul><div id="info" hidden></div><a id="memo" target="_top" hidden><span><i>Don’t forget to check</i> <i><b></b> announcement!<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span></a></section>
 <section id="deck" aria-label="Checkpoint" hidden><div id="slide"></div><nav><button type="button" class="back" id="bwd"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M16 9H3M8 3L2 9l6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button><div id="dots"></div><button type="button" class="back" id="fwd"><span>Next</span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></nav></section>
 </main>
 <div id="story" hidden><div><button class="back" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back to the map</span><span class="short">Map</span></button></div></div>
@@ -157,6 +174,18 @@ mark{background:var(--gold);color:var(--ink);font-weight:800;white-space:nowrap;
 const SYLLABUS_LINK='https://canvas.rice.edu/courses/97510/assignments/syllabus';
 /* the Canvas page with the Zoom access, NEVER the Zoom address: this file is public */
 const ZOOM_LINK='https://canvas.rice.edu/courses/97510/modules/items/1250716';
+/* THE ANNOUNCEMENTS. The sign on the map opens the page with all of them. Inside each module, a sign under the buttons opens its own one,
+   and it appears on that date at 7:00 AM, Houston time, because students can't open the announcement before.
+   These numbers belong to one Canvas course: change them, and the dates, every term.
+   To see the signs before their time, open the map with ?day=2027-04-30 at the end of the address */
+const ALL_NEWS='https://canvas.rice.edu/courses/97510/announcements',NEWS_LINK='https://canvas.rice.edu/courses/97510/discussion_topics/';
+const NEWS={0:['2027-01-11',547482],1:['2027-01-11',547482],2:['2027-01-18',547483],3:['2027-01-25',547484],4:['2027-02-01',547485],5:['2027-02-08',547486],6:['2027-02-15',547487],
+  midterm:['2027-02-22',547488],7:['2027-03-01',547489],8:['2027-03-08',547490],9:['2027-03-22',547491],10:['2027-03-29',547512],11:['2027-04-05',547513],12:['2027-04-12',547514],final:['2027-04-19',547515]};
+const houstonTime=()=>{const day=new URLSearchParams(location.search).get('day');
+  return day&&/^\d{4}-\d\d-\d\d$/.test(day)?day+'T12:00':new Date().toLocaleString('sv-SE',{timeZone:'America/Chicago'}).replace(' ','T')};
+const memo=document.querySelector('#memo');document.querySelector('#news').href=ALL_NEWS;
+const remind=key=>{const n=NEWS[key];memo.hidden=true;$('#open').append(memo);if(!n||houstonTime()<n[0]+'T07:00')return;
+  memo.href=NEWS_LINK+n[1];memo.querySelector('b').textContent=isNaN(key)?`the ${key}’s`:`Module ${key}’s`;void memo.offsetWidth;memo.hidden=false};
 const OWLET_LINK='https://canvas.rice.edu/courses/97510/modules/items/1251502';
 /* WHAT DROPS FROM EACH MODULE, as groups. A group with one link opens it; a group with more shows its list.
    Each link is [name, number of the item in Canvas]. The numbers belong to this course: a new course in Canvas has new ones. */
@@ -593,7 +622,7 @@ const join=()=>{joined=riding=true};
 const company=()=>{$('#mate').style.display=riding?'':'none';$('#seat').style.display=off||flying?'none':'';if(!off){$('#fallen').innerHTML='';$('#left').classList.remove('forgot');$('#left').style.display=''}$('#wait').style.display=riding||flying?'none':'';/* his button exists only after he is picked up */if(!riding&&!flying)joined=false;$('#owlet').hidden=!joined};
 function lay(){
   W=map.clientWidth;H=map.clientHeight;world.style.setProperty('--fs',clamp(W*.0135,14,18)+'px');
-  const phone=W<620,mid=!phone&&W<900,rows=phone?[2,2,2,2,1,2,1,2]:mid?[2,2,2,3,3,2]:[4,5,5],head=phone?104:clamp(H*.125,68,92);
+  const phone=W<620,mid=!phone&&W<900,rows=phone?[2,2,2,2,1,2,1,2]:mid?[2,2,2,3,3,2]:[4,5,5],head=phone?104+(W<=340?70:56):clamp(H*.125,68,92);
   const few=phone&&(H-head)/8<172;
   const low=phone?(few?118:172):180,rh=Math.max(low,(H-head-4)/rows.length),cw=W/(phone?3:Math.max(...rows));
   k=phone?Math.min(cw/140,(rh-(few?50:80))/132):Math.min(cw/(W<1000?185:165),(rh-(W>1000?94:78))/140);
@@ -777,7 +806,7 @@ function show(i,after){
   if(i===1&&!after&&here===0&&!calm.matches)return btns[0].classList.remove('start'),pickup();
   if(i)join();else riding=false;company();
   btns[0].classList.remove('start');shown=i;map.classList.add('held');;
-  const s=STOPS[i],list=ITEMS[i===13?'final':i]||[];$('#name').textContent=title(i);$('#about').innerHTML=s.info?s.info.name:s.place&&!s.short?s.place.replace('&','&amp;')+(s.topic?` <small>(${s.topic})</small>`:''):'';$('#about').hidden=!s.info&&(!s.place||!!s.short);document.body.classList.toggle('read',!!s.info);$('#info').hidden=!s.info;$('#info').innerHTML=s.info?expected(s.info):'';$('#info').scrollTop=0;if($('#slides'))$('#slides').onclick=()=>flip(0);$('#items').hidden=!!s.info;
+  const s=STOPS[i],list=ITEMS[i===13?'final':i]||[];$('#name').textContent=title(i);$('#about').innerHTML=s.info?s.info.name:s.place&&!s.short?s.place.replace('&','&amp;')+(s.topic?` <small>(${s.topic})</small>`:''):'';$('#about').hidden=!s.info&&(!s.place||!!s.short);document.body.classList.toggle('read',!!s.info);$('#info').hidden=!s.info;$('#info').innerHTML=s.info?expected(s.info):'';$('#info').scrollTop=0;if($('#slides'))$('#slides').onclick=()=>flip(0);$('#items').hidden=!!s.info;remind(i===13?'final':s.info===MIDTERM?'midterm':i<13?i:'');
   const ul=$('#items');ul.innerHTML=i===13?`<li class="wide">${note('final')}</li>`:'';
   if(i===13)$('.words svg').innerHTML=P(HEAD,ERIC.skin)+HAIR.short[1](ERIC.hair)+face({mood:'smile',look:0})+PHONES.on[1]();
   let shut=null;
@@ -797,7 +826,10 @@ function show(i,after){
     li.append(b);ul.append(box)});
   ul.scrollTop=0;ul.classList.remove('one','still');
   if(!list.length)ul.innerHTML='<li class="none" style="animation-delay:.55s">Nothing here yet</li>';
-  open.hidden=back.hidden=false;look();point();drive(i);$('#name').focus({preventScroll:true})}
+  open.hidden=back.hidden=false;look();fit();point();drive(i);$('#name').focus({preventScroll:true})}
+/* little room: the sign gets smaller, so the buttons keep their place; with almost no room, it goes at the end of the list, which scrolls */
+function fit(){const box=$('#info').hidden?$('#items'):$('#info'),over=()=>box.scrollHeight-box.clientHeight;memo.classList.remove('tight');open.append(memo);if(memo.hidden)return;
+  if(over()>3)memo.classList.add('tight');if(over()>(shown<13?60:40))box.append(memo)}
 function pickup(){
   const me=scene={},x=(pts[0][0]+pts[1][0])/2,y=pts[0][1],z=Math.min(W*.94/250,H*.42/128,2.6)/k,wait=ms=>new Promise(f=>setTimeout(f,ms));
   const run=(ms,f)=>new Promise(end=>{const t0=performance.now(),go=t=>{if(scene!==me)return;const u=clamp((t-t0)/ms);f(u);u<1?requestAnimationFrame(go):end()};requestAnimationFrame(go)});
@@ -830,7 +862,7 @@ function read(name,url){const f=document.createElement('iframe');f.title=name;f.
 function shut(){$('iframe',story)?.remove();story.hidden=true;$('main').inert=false;leave()}
 $('.back',story).onclick=shut;
 addEventListener('keydown',e=>{if(slide!=null&&(e.key==='ArrowRight'||e.key==='ArrowLeft'))return turn(e.key==='ArrowRight'?1:-1);if(e.key==='Escape')story.hidden?leave():shut()});
-addEventListener('resize',()=>{lay();if(scene)go()});lay();
+addEventListener('resize',()=>{lay();if(shown!=null)fit();if(scene)go()});lay();
 }
 </script>
 </body>
